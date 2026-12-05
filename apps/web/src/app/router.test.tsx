@@ -1,78 +1,151 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
-import { afterEach, describe, expect, it } from "vitest";
-
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { routes } from "./router";
+import { minor } from "../features/v48/api";
 
-afterEach(cleanup);
-
-function renderRoute(initialPath = "/") {
-  const memoryRouter = createMemoryRouter(routes, {
-    initialEntries: [initialPath],
-  });
-
-  render(<RouterProvider router={memoryRouter} />);
+const state = {
+  role: "admin",
+  capabilities: { native: true },
+  documents: [],
+  parties: [],
+  assets: [],
+  contracts: [],
+  categories: [],
+  accounts: [],
+  forecasts: [],
+  tasks: [],
+  obligations: [],
+  settlements: [],
+  transfers: [],
+  closings: [],
+  charges: [],
+  splits: [],
+  movements: [],
+  imports: [],
+  jobs: [],
+  audit: [],
+};
+beforeEach(() => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (input: string) => ({
+      ok: true,
+      json: async () =>
+        input.includes("/me")
+          ? {
+              id: "u",
+              name: "Operator",
+              csrf: "test",
+              companies: [{ id: "c", name: "Scope" }],
+            }
+          : input.includes("/state")
+            ? state
+            : input.includes("/reports")
+              ? {
+                  facts: [],
+                  accounts: [],
+                  totals: {
+                    cash: { inflow_minor: 0, outflow_minor: 0, net_minor: 0 },
+                    recognition: {
+                      inflow_minor: 0,
+                      outflow_minor: 0,
+                      net_minor: 0,
+                    },
+                  },
+                }
+              : { commit: "test" },
+    })),
+  );
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+function renderRoute(path = "/") {
+  render(
+    <RouterProvider
+      router={createMemoryRouter(routes, { initialEntries: [path] })}
+    />,
+  );
 }
-
-describe("application routes", () => {
-  it("renders the R0 home and exposes only current navigation", () => {
+describe("v48 persistent application navigation", () => {
+  it("opens the working ERP with accessible landmarks", async () => {
     renderRoute();
-
-    expect(screen.getByRole("heading", { level: 1, name: /fundação técnica/i })).toBeInTheDocument();
-    const navigation = screen.getByRole("navigation", { name: /navegação principal/i });
-    expect(navigation).toHaveTextContent("Início");
-    expect(navigation).toHaveTextContent("Sistema");
-    expect(navigation).not.toHaveTextContent("Inbox");
-    expect(screen.getByRole("link", { name: "Início" })).toHaveAttribute("aria-current", "page");
+    expect(
+      await screen.findByRole("heading", {
+        name: "Seu trabalho, a partir das fontes",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("navigation", { name: "Menu principal" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main");
+    expect(
+      screen.getByRole("link", { name: "Ir para o conteúdo" }),
+    ).toHaveAttribute("href", "#main");
   });
-
-  it("navigates by keyboard to the system page", async () => {
+  it("navigates to banking without creating a payment", async () => {
     const user = userEvent.setup();
     renderRoute();
-
-    await user.tab();
-    await user.tab();
-    await user.tab();
-    expect(screen.getByRole("link", { name: "Sistema" })).toHaveFocus();
-    await user.keyboard("{Enter}");
-
-    expect(screen.getByRole("heading", { level: 1, name: /estado desta fundação/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Sistema" })).toHaveAttribute("aria-current", "page");
-  });
-
-  it("shows a non-interactive roadmap on system", () => {
-    renderRoute("/system");
-
-    const heading = screen.getByRole("heading", { name: /roadmap informativo/i });
-    const section = heading.closest("section");
-
-    if (!section) {
-      throw new Error("A seção de roadmap não foi encontrada.");
-    }
-
-    expect(within(section).getAllByText("Planejado")).toHaveLength(4);
-    expect(within(section).queryByRole("link")).not.toBeInTheDocument();
-    expect(within(section).queryByRole("button")).not.toBeInTheDocument();
-  });
-
-  it("exposes landmarks and a skip link to the main content", () => {
-    renderRoute();
-
-    expect(screen.getByRole("navigation", { name: /navegação principal/i })).toBeInTheDocument();
-    expect(screen.getByRole("main")).toHaveAttribute("id", "conteudo-principal");
-    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /ir para o conteúdo/i })).toHaveAttribute(
-      "href",
-      "#conteudo-principal",
+    await screen.findByRole("main");
+    await user.click(
+      screen.getByRole("link", { name: /Bancos e conciliação/ }),
     );
+    expect(
+      await screen.findByRole("heading", { name: "Bancos e conciliação" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Importar extrato" }),
+    ).toBeDisabled();
+    expect(
+      vi
+        .mocked(fetch)
+        .mock.calls.every(
+          ([, options]) => !options?.method || options.method === "GET",
+        ),
+    ).toBe(true);
   });
-
-  it("renders not found for an unknown route", () => {
-    renderRoute("/rota-inexistente");
-
-    expect(screen.getByRole("heading", { level: 1, name: /caminho ainda não faz parte/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Sistema" })).not.toHaveAttribute("aria-current");
-    expect(screen.getByRole("link", { name: /voltar ao início/i })).toHaveAttribute("href", "/");
+  it("keeps document review separate from financial recognition", async () => {
+    renderRoute("/inbox");
+    expect(
+      await screen.findByRole("heading", { name: "Caixa de entrada" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "+ Enviar documentos" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Confirmar liquidação" }),
+    ).not.toBeInTheDocument();
   });
+  it("keeps inflows and outflows independently collapsible", async () => {
+    renderRoute("/reports");
+    await screen.findByRole("heading", { name: "Caixa e resultado" });
+    const summaries = await screen.findAllByText(/^(Entradas|Saídas)$/);
+    expect(summaries.filter((s) => s.closest("details"))).toHaveLength(2);
+  });
+  it("shows a recoverable unknown route", async () => {
+    renderRoute("/missing");
+    expect(
+      await screen.findByRole("heading", { name: "Página não encontrada" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Voltar à visão geral" }),
+    ).toBeInTheDocument();
+  });
+});
+describe("Brazilian integer money input", () => {
+  it.each([
+    ["1.234,56", 123456],
+    ["0,01", 1],
+    ["-0,01", -1],
+    ["12", 1200],
+  ])("parses %s exactly", (text, expected) =>
+    expect(minor(text)).toBe(expected),
+  );
+  it.each(["1.23", "1,234", "NaN", "1e6", "1,2,3"])(
+    "rejects ambiguous %s",
+    (value) => expect(() => minor(value)).toThrow(),
+  );
 });

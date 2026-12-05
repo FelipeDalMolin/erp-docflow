@@ -94,8 +94,8 @@ document_intake_occurrences = sa.Table(
     ),
     sa.CheckConstraint("lock_version >= 1", name="lock_version_positive"),
     sa.CheckConstraint(
-        "classification = 'development_synthetic'",
-        name="classification_development_synthetic",
+        "classification IN ('development_synthetic', 'private_evaluation')",
+        name="classification_profile",
     ),
     sa.CheckConstraint(
         "((fingerprint_version IS NULL AND fingerprint_sha256 IS NULL "
@@ -248,8 +248,8 @@ document_envelopes = sa.Table(
     ),
     sa.CheckConstraint("lock_version >= 1", name="lock_version_positive"),
     sa.CheckConstraint(
-        "classification = 'development_synthetic'",
-        name="classification_development_synthetic",
+        "classification IN ('development_synthetic', 'private_evaluation')",
+        name="classification_profile",
     ),
     sa.ForeignKeyConstraint(
         ["tenant_id", "origin_occurrence_id"],
@@ -377,8 +377,8 @@ file_objects = sa.Table(
     sa.CheckConstraint("original_filename_nfc <> ''", name="filename_not_empty"),
     sa.CheckConstraint("integrity_state = 'VERIFIED'", name="integrity_verified"),
     sa.CheckConstraint(
-        "classification = 'development_synthetic'",
-        name="classification_development_synthetic",
+        "classification IN ('development_synthetic', 'private_evaluation')",
+        name="classification_profile",
     ),
     sa.CheckConstraint("verified_at <= created_at", name="verified_before_created"),
     sa.CheckConstraint(
@@ -449,8 +449,8 @@ audit_events = sa.Table(
     ),
     sa.CheckConstraint("source = 'document_intake'", name="source_document_intake"),
     sa.CheckConstraint(
-        "classification = 'development_synthetic'",
-        name="classification_development_synthetic",
+        "classification IN ('development_synthetic', 'private_evaluation')",
+        name="classification_profile",
     ),
     sa.ForeignKeyConstraint(
         ["tenant_id", "intake_occurrence_id"],

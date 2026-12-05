@@ -15,7 +15,29 @@ Este documento responde apenas **onde o projeto está agora, qual é o próximo 
 > permanece na etapa 4 da #104. Para o estado e o gate correntes deste
 > checkpoint, prevalecem este snapshot e a #104.
 
-## Resumo executivo
+## Candidato privado v48 — 2026-12-05
+
+**Autorização posterior específica:** [#131](https://github.com/FelipeDalMolin/erp-docflow/issues/131).
+O usuário solicitou implementar e disponibilizar a aplicação na worktree do
+docflow-host, preservando v47/shared-dev. A branch `feature/issue-131-v48-app`
+combina as dependências de desenho/recursos das #122/#123 com API, UI,
+PostgreSQL e S3 privados. O runtime candidato é separado da main canônica.
+
+O escopo documental anterior da #121 não limita essa execução nova. Os gates
+de merge/cutover da #104 continuam distintos: esta execução não aceita ADRs,
+não integra a #40 e não atualiza shared-dev ou v47.
+
+O candidato usa o acervo real de 109 ocorrências, com leitura/revisão, cadastros,
+contratos, parcelas, importação de extratos, alocações, reversões e fechamento.
+Revisões e efeitos financeiros não foram aceitos automaticamente no acervo real.
+[Cobertura e evidências](../implementation/v48-application.md) e
+[acesso/operacao](../implementation/v48-operations.md) registram limites e provas.
+O estado servido é identificado por `version.json` e `release.json`; PR/CI não
+substituem a verificação da versão em execução.
+
+O resumo a seguir conserva o estado da **main**, não descreve o runtime candidato.
+
+## Resumo executivo da main
 
 ```text
 Phase 0: encerrada e integrada à main

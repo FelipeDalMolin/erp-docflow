@@ -1,0 +1,15 @@
+{
+  "schema_version": "v48-resource-lab/1",
+  "status": "experimental_not_product_policy",
+  "global_heavy_slots": 1,
+  "minimum_available_reserve_bytes": 5368709120,
+  "sample_interval_seconds": 0.05,
+  "external_network": false,
+  "swap_max_bytes": 0,
+  "classes": {
+    "probe": {"memory_max_bytes": 67108864, "memory_high_bytes": 50331648, "cpu_cores": 1, "timeout_seconds": 8},
+    "probe_oom": {"memory_max_bytes": 67108864, "memory_high_bytes": 67108864, "cpu_cores": 1, "timeout_seconds": 15},
+    "native_ocr": {"memory_max_bytes": 4294967296, "memory_high_bytes": 3221225472, "cpu_cores": 2, "timeout_seconds": 300},
+    "local_vlm_small": {"memory_max_bytes": 12884901888, "memory_high_bytes": 10737418240, "cpu_cores": 2, "timeout_seconds": 900}
+  }
+}

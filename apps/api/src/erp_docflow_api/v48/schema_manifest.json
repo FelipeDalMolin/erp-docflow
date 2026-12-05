@@ -1,0 +1,4659 @@
+[
+  {
+    "name": "v48_tenants",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_tenants_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_users",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "tenant_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "username",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "active",
+        "type": "BOOLEAN",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "true"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_users_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "tenant_id",
+          "id"
+        ],
+        "name": "v48_users_tenant_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "username"
+        ],
+        "name": "v48_users_username_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_users_tenant_id_fkey",
+        "constrained_columns": [
+          "tenant_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_tenants",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_parties",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "tenant_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "kind",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "identifier",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "roles",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "aliases",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "1"
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_parties_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "tenant_id",
+          "id"
+        ],
+        "name": "v48_parties_tenant_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_parties_tenant_id_fkey",
+        "constrained_columns": [
+          "tenant_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_tenants",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_parties_kind_check",
+        "sqltext": "kind = ANY (ARRAY['person'::text, 'organization'::text])",
+        "comment": null
+      },
+      {
+        "name": "v48_parties_name_check",
+        "sqltext": "length(name) > 0",
+        "comment": null
+      }
+    ],
+    "indexes": [
+      {
+        "name": "v48_party_identity",
+        "columns": [
+          "tenant_id",
+          "identifier"
+        ],
+        "unique": true,
+        "where": "((identifier IS NOT NULL) AND (identifier <> ''::text))"
+      }
+    ]
+  },
+  {
+    "name": "v48_companies",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "tenant_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "party_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_companies_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "tenant_id",
+          "id"
+        ],
+        "name": "v48_companies_tenant_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_companies_tenant_id_fkey",
+        "constrained_columns": [
+          "tenant_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_tenants",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_companies_tenant_id_party_id_fkey",
+        "constrained_columns": [
+          "tenant_id",
+          "party_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_parties",
+        "referred_columns": [
+          "tenant_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_memberships",
+    "columns": [
+      {
+        "name": "tenant_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "user_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "role",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "user_id",
+        "company_id"
+      ],
+      "name": "v48_memberships_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_memberships_tenant_id_company_id_fkey",
+        "constrained_columns": [
+          "tenant_id",
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "tenant_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_memberships_tenant_id_user_id_fkey",
+        "constrained_columns": [
+          "tenant_id",
+          "user_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "tenant_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_memberships_role_check",
+        "sqltext": "role = ANY (ARRAY['admin'::text, 'editor'::text, 'viewer'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_workspaces",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "tenant_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_workspaces_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "tenant_id",
+          "id"
+        ],
+        "name": "v48_workspaces_tenant_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_workspaces_tenant_id_fkey",
+        "constrained_columns": [
+          "tenant_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_tenants",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_workspace_companies",
+    "columns": [
+      {
+        "name": "tenant_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "workspace_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "workspace_id",
+        "company_id"
+      ],
+      "name": "v48_workspace_companies_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_workspace_companies_tenant_id_company_id_fkey",
+        "constrained_columns": [
+          "tenant_id",
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "tenant_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_workspace_companies_tenant_id_workspace_id_fkey",
+        "constrained_columns": [
+          "tenant_id",
+          "workspace_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_workspaces",
+        "referred_columns": [
+          "tenant_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_login_tokens",
+    "columns": [
+      {
+        "name": "digest",
+        "type": "CHAR",
+        "length": 64,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "user_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "expires_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "used_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "digest"
+      ],
+      "name": "v48_login_tokens_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_login_tokens_user_id_fkey",
+        "constrained_columns": [
+          "user_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_sessions",
+    "columns": [
+      {
+        "name": "digest",
+        "type": "CHAR",
+        "length": 64,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "user_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "csrf",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "expires_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "digest"
+      ],
+      "name": "v48_sessions_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_sessions_user_id_fkey",
+        "constrained_columns": [
+          "user_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_audit",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "tenant_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "actor_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "event",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "entity_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "details",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_audit_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_audit_tenant_id_actor_id_fkey",
+        "constrained_columns": [
+          "tenant_id",
+          "actor_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "tenant_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_audit_tenant_id_company_id_fkey",
+        "constrained_columns": [
+          "tenant_id",
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "tenant_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_commands",
+    "columns": [
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "actor_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "key",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "digest",
+        "type": "CHAR",
+        "length": 64,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "response",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "company_id",
+        "actor_id",
+        "key"
+      ],
+      "name": "v48_commands_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_commands_actor_id_fkey",
+        "constrained_columns": [
+          "actor_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_commands_company_id_fkey",
+        "constrained_columns": [
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_documents",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "tenant_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "version_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "file_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "title",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "source_kind",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "source_ref",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "review_state",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "'pending'::text"
+      },
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "1"
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_documents_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_documents_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_documents_tenant_id_company_id_fkey",
+        "constrained_columns": [
+          "tenant_id",
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "tenant_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_documents_tenant_id_id_fkey",
+        "constrained_columns": [
+          "tenant_id",
+          "id"
+        ],
+        "referred_schema": null,
+        "referred_table": "document_envelopes",
+        "referred_columns": [
+          "tenant_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_documents_tenant_id_version_id_file_id_fkey",
+        "constrained_columns": [
+          "tenant_id",
+          "version_id",
+          "file_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "file_objects",
+        "referred_columns": [
+          "tenant_id",
+          "document_version_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_documents_review_state_check",
+        "sqltext": "review_state = ANY (ARRAY['pending'::text, 'accepted'::text, 'deferred'::text, 'rejected'::text])",
+        "comment": null
+      },
+      {
+        "name": "v48_documents_source_kind_check",
+        "sqltext": "source_kind = ANY (ARRAY['upload'::text, 'generated'::text, 'import'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_jobs",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "document_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "document_version_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "requested_by",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "provider",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "page",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "1"
+      },
+      {
+        "name": "state",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "'queued'::text"
+      },
+      {
+        "name": "request_key",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "attempts",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "0"
+      },
+      {
+        "name": "worker_token",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "lease_until",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "cancel_requested",
+        "type": "BOOLEAN",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "false"
+      },
+      {
+        "name": "result",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "metrics",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "error_code",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "started_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "finished_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_jobs_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_jobs_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "company_id",
+          "request_key"
+        ],
+        "name": "v48_jobs_company_id_request_key_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_jobs_company_id_document_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "document_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_documents",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_jobs_requested_by_fkey",
+        "constrained_columns": [
+          "requested_by"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_jobs_attempts_check",
+        "sqltext": "attempts >= 0",
+        "comment": null
+      },
+      {
+        "name": "v48_jobs_page_check",
+        "sqltext": "page > 0",
+        "comment": null
+      },
+      {
+        "name": "v48_jobs_provider_check",
+        "sqltext": "provider = ANY (ARRAY['native'::text, 'ocr'::text, 'vlm2b'::text, 'vlm4b'::text])",
+        "comment": null
+      },
+      {
+        "name": "v48_jobs_state_check",
+        "sqltext": "state = ANY (ARRAY['queued'::text, 'running'::text, 'completed'::text, 'partial'::text, 'failed'::text, 'cancelled'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": [
+      {
+        "name": "v48_jobs_queue",
+        "columns": [
+          "state",
+          "created_at"
+        ],
+        "unique": false,
+        "where": ""
+      }
+    ]
+  },
+  {
+    "name": "v48_attempts",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "job_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "sequence",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "worker_token",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "result",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "metrics",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "error_code",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_attempts_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "job_id",
+          "sequence"
+        ],
+        "name": "v48_attempts_job_id_sequence_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_attempts_job_id_fkey",
+        "constrained_columns": [
+          "job_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_jobs",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_reviews",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "document_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "actor_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "decision",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "fields",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "note",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "purpose",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "source_version_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "processing_job_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "predecessor_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_reviews_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_reviews_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_reviews_actor_id_fkey",
+        "constrained_columns": [
+          "actor_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_reviews_company_id_document_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "document_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_documents",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_reviews_company_id_predecessor_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "predecessor_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_reviews",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_reviews_company_id_processing_job_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "processing_job_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_jobs",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_reviews_decision_check",
+        "sqltext": "decision = ANY (ARRAY['accepted'::text, 'deferred'::text, 'rejected'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_assets",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "kind",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "identifier",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "address",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "1"
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_assets_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_assets_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_assets_company_id_fkey",
+        "constrained_columns": [
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_assets_kind_check",
+        "sqltext": "kind = ANY (ARRAY['property'::text, 'vehicle'::text, 'equipment'::text, 'other'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_contracts",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "title",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "party_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "asset_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "direction",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "currency",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "'BRL'::text"
+      },
+      {
+        "name": "starts_on",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "ends_on",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "due_day",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "cadence",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "'monthly'::text"
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "1"
+      },
+      {
+        "name": "active",
+        "type": "BOOLEAN",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "true"
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_contracts_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_contracts_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_contracts_company_id_asset_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "asset_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_assets",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_contracts_company_id_fkey",
+        "constrained_columns": [
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_contracts_party_id_fkey",
+        "constrained_columns": [
+          "party_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_parties",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_contracts_amount_minor_check",
+        "sqltext": "amount_minor > 0",
+        "comment": null
+      },
+      {
+        "name": "v48_contracts_cadence_check",
+        "sqltext": "cadence = 'monthly'::text",
+        "comment": null
+      },
+      {
+        "name": "v48_contracts_check",
+        "sqltext": "ends_on IS NULL OR ends_on >= starts_on",
+        "comment": null
+      },
+      {
+        "name": "v48_contracts_currency_check",
+        "sqltext": "currency = 'BRL'::text",
+        "comment": null
+      },
+      {
+        "name": "v48_contracts_direction_check",
+        "sqltext": "direction = ANY (ARRAY['payable'::text, 'receivable'::text])",
+        "comment": null
+      },
+      {
+        "name": "v48_contracts_due_day_check",
+        "sqltext": "due_day >= 1 AND due_day <= 31",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_contract_versions",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "contract_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "snapshot",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "actor_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "reason",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_contract_versions_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "contract_id",
+          "version"
+        ],
+        "name": "v48_contract_versions_contract_id_version_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_contract_versions_actor_id_fkey",
+        "constrained_columns": [
+          "actor_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_contract_versions_company_id_contract_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "contract_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_contracts",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_categories",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "direction",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "code",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "account_code",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "valid_from",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "1"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_categories_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_categories_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "company_id",
+          "name"
+        ],
+        "name": "v48_categories_company_id_name_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_categories_company_id_fkey",
+        "constrained_columns": [
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_categories_direction_check",
+        "sqltext": "direction = ANY (ARRAY['payable'::text, 'receivable'::text, 'both'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_forecasts",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "title",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "direction",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "expected_on",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "1"
+      },
+      {
+        "name": "converted_obligation_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_forecasts_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_forecasts_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_forecasts_company_id_converted_obligation_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "converted_obligation_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_obligations",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_forecasts_company_id_fkey",
+        "constrained_columns": [
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_forecasts_amount_minor_check",
+        "sqltext": "amount_minor > 0",
+        "comment": null
+      },
+      {
+        "name": "v48_forecasts_direction_check",
+        "sqltext": "direction = ANY (ARRAY['payable'::text, 'receivable'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_obligations",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "title",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "direction",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "currency",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "'BRL'::text"
+      },
+      {
+        "name": "competence",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "party_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "asset_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "contract_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "source_document_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "source_review_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "forecast_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "origin_kind",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "origin_key",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "1"
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_obligations_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_obligations_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "company_id",
+          "origin_kind",
+          "origin_key"
+        ],
+        "name": "v48_obligations_company_id_origin_kind_origin_key_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_obligations_company_id_asset_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "asset_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_assets",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_obligations_company_id_contract_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "contract_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_contracts",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_obligations_company_id_fkey",
+        "constrained_columns": [
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_obligations_company_id_forecast_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "forecast_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_forecasts",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_obligations_company_id_source_document_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "source_document_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_documents",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_obligations_company_id_source_review_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "source_review_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_reviews",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_obligations_party_id_fkey",
+        "constrained_columns": [
+          "party_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_parties",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_obligations_amount_minor_check",
+        "sqltext": "amount_minor > 0",
+        "comment": null
+      },
+      {
+        "name": "v48_obligations_currency_check",
+        "sqltext": "currency = 'BRL'::text",
+        "comment": null
+      },
+      {
+        "name": "v48_obligations_direction_check",
+        "sqltext": "direction = ANY (ARRAY['payable'::text, 'receivable'::text])",
+        "comment": null
+      },
+      {
+        "name": "v48_obligations_origin_kind_check",
+        "sqltext": "origin_kind = ANY (ARRAY['manual'::text, 'document'::text, 'contract'::text, 'forecast'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_charges",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "obligation_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "sequence",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "due_on",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "1"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_charges_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_charges_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "obligation_id",
+          "sequence"
+        ],
+        "name": "v48_charges_obligation_id_sequence_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_charges_company_id_obligation_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "obligation_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_obligations",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_charges_amount_minor_check",
+        "sqltext": "amount_minor > 0",
+        "comment": null
+      },
+      {
+        "name": "v48_charges_sequence_check",
+        "sqltext": "sequence > 0",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_charge_splits",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "charge_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "category_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_charge_splits_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_charge_splits_company_id_category_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "category_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_categories",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_charge_splits_company_id_charge_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "charge_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_charges",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_charge_splits_amount_minor_check",
+        "sqltext": "amount_minor > 0",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_accounts",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "bank_code",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "currency",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "'BRL'::text"
+      },
+      {
+        "name": "opening_balance_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "opening_on",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_accounts_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_accounts_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_accounts_company_id_fkey",
+        "constrained_columns": [
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_accounts_check",
+        "sqltext": "opening_balance_minor IS NULL) = (opening_on IS NULL",
+        "comment": null
+      },
+      {
+        "name": "v48_accounts_currency_check",
+        "sqltext": "currency = 'BRL'::text",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_imports",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "account_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "filename",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "digest",
+        "type": "CHAR",
+        "length": 64,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "rows",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "errors",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "'preview'::text"
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_imports_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "account_id",
+          "digest"
+        ],
+        "name": "v48_imports_account_id_digest_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_imports_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_imports_company_id_account_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "account_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_accounts",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_imports_status_check",
+        "sqltext": "status = ANY (ARRAY['preview'::text, 'confirmed'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_movements",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "account_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "batch_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "row_number",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "external_id",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "happened_on",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "balance_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "raw",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_movements_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "account_id",
+          "external_id"
+        ],
+        "name": "v48_movements_account_id_external_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_movements_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_movements_company_id_account_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "account_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_accounts",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_movements_company_id_batch_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "batch_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_imports",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_movements_amount_minor_check",
+        "sqltext": "amount_minor <> 0",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_settlements",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "direction",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "happened_on",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "method",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "note",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "reversal_of",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_by",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_settlements_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_settlements_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "reversal_of"
+        ],
+        "name": "v48_settlements_reversal_of_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_settlements_company_id_fkey",
+        "constrained_columns": [
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_settlements_company_id_reversal_of_fkey",
+        "constrained_columns": [
+          "company_id",
+          "reversal_of"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_settlements",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_settlements_created_by_fkey",
+        "constrained_columns": [
+          "created_by"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_settlements_amount_minor_check",
+        "sqltext": "amount_minor > 0",
+        "comment": null
+      },
+      {
+        "name": "v48_settlements_check",
+        "sqltext": "method = 'reversal'::text) = (reversal_of IS NOT NULL",
+        "comment": null
+      },
+      {
+        "name": "v48_settlements_direction_check",
+        "sqltext": "direction = ANY (ARRAY['payable'::text, 'receivable'::text])",
+        "comment": null
+      },
+      {
+        "name": "v48_settlements_method_check",
+        "sqltext": "method = ANY (ARRAY['bank'::text, 'cash'::text, 'compensation'::text, 'reversal'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_allocations",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "settlement_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "charge_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_allocations_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "settlement_id",
+          "charge_id"
+        ],
+        "name": "v48_allocations_settlement_id_charge_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_allocations_company_id_charge_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "charge_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_charges",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_allocations_company_id_settlement_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "settlement_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_settlements",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_allocations_amount_minor_check",
+        "sqltext": "amount_minor > 0",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_matches",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "movement_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "settlement_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_matches_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_matches_company_id_movement_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "movement_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_movements",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_matches_company_id_settlement_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "settlement_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_settlements",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_matches_amount_minor_check",
+        "sqltext": "amount_minor > 0",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_transfers",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "debit_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "credit_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "note",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_by",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_transfers_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "credit_id"
+        ],
+        "name": "v48_transfers_credit_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "debit_id"
+        ],
+        "name": "v48_transfers_debit_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_transfers_company_id_credit_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "credit_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_movements",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_transfers_company_id_debit_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "debit_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_movements",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_transfers_created_by_fkey",
+        "constrained_columns": [
+          "created_by"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_transfers_check",
+        "sqltext": "debit_id <> credit_id",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_facts",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "kind",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "happened_on",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "obligation_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "movement_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "settlement_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_facts_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "movement_id"
+        ],
+        "name": "v48_facts_movement_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "obligation_id"
+        ],
+        "name": "v48_facts_obligation_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "settlement_id"
+        ],
+        "name": "v48_facts_settlement_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_facts_company_id_fkey",
+        "constrained_columns": [
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_facts_company_id_movement_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "movement_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_movements",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_facts_company_id_obligation_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "obligation_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_obligations",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_facts_company_id_settlement_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "settlement_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_settlements",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_facts_amount_minor_check",
+        "sqltext": "amount_minor <> 0",
+        "comment": null
+      },
+      {
+        "name": "v48_facts_check",
+        "sqltext": "num_nonnulls(obligation_id, movement_id, settlement_id) = 1",
+        "comment": null
+      },
+      {
+        "name": "v48_facts_kind_check",
+        "sqltext": "kind = ANY (ARRAY['recognition'::text, 'cash'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_links",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "document_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "party_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "asset_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "contract_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "obligation_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "evidence",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "note",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "actor_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_links_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_links_actor_id_fkey",
+        "constrained_columns": [
+          "actor_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_links_company_id_asset_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "asset_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_assets",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_links_company_id_contract_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "contract_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_contracts",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_links_company_id_document_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "document_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_documents",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_links_company_id_obligation_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "obligation_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_obligations",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_links_party_id_fkey",
+        "constrained_columns": [
+          "party_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_parties",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_links_check",
+        "sqltext": "num_nonnulls(party_id, asset_id, contract_id, obligation_id) = 1",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_tasks",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "title",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "due_on",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "'open'::text"
+      },
+      {
+        "name": "document_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "contract_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "1"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_tasks_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_tasks_company_id_contract_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "contract_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_contracts",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_tasks_company_id_document_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "document_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_documents",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_tasks_company_id_fkey",
+        "constrained_columns": [
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_tasks_status_check",
+        "sqltext": "status = ANY (ARRAY['open'::text, 'done'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_closings",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "period",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "state",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "'closed'::text"
+      },
+      {
+        "name": "snapshot",
+        "type": "JSONB",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "digest",
+        "type": "CHAR",
+        "length": 64,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "note",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "actor_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "reopened_by",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "reopened_reason",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "reopened_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_closings_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_closings_actor_id_fkey",
+        "constrained_columns": [
+          "actor_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_closings_company_id_fkey",
+        "constrained_columns": [
+          "company_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_companies",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_closings_reopened_by_fkey",
+        "constrained_columns": [
+          "reopened_by"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_closings_period_check",
+        "sqltext": "EXTRACT(day FROM period) = 1::numeric",
+        "comment": null
+      },
+      {
+        "name": "v48_closings_state_check",
+        "sqltext": "state = ANY (ARRAY['closed'::text, 'reopened'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": [
+      {
+        "name": "v48_active_close",
+        "columns": [
+          "company_id",
+          "period"
+        ],
+        "unique": true,
+        "where": "(state = 'closed'::text)"
+      }
+    ]
+  }
+]
