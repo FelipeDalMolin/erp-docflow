@@ -1,0 +1,79 @@
+{
+  "schema_version": "docflow-v48-resource-policy-draft/1",
+  "status": "design_candidate_not_loaded_by_runtime",
+  "policy_id": "docflow_host_v48_cpu_small",
+  "baseline_preserved": "payable_document_pt_br/v1alpha",
+  "observed_host_memory_bytes": 33545297920,
+  "planning": {
+    "system_and_existing_services_bytes": 8589934592,
+    "erp_services_budget_bytes": 6442450944,
+    "document_pool_budget_bytes": 12884901888,
+    "unallocated_margin_bytes": 5628010496
+  },
+  "document_pool": {
+    "scope": "dedicated_worker_subprocesses_and_inference_runtime_together",
+    "memory_high_bytes": 10737418240,
+    "memory_max_bytes": 12884901888,
+    "cpu_quota_cores": 2,
+    "max_parallel_heavy_jobs_global": 1,
+    "max_resident_models": 1,
+    "exclusive_heavy_modes": true,
+    "min_host_mem_available_after_estimated_growth_bytes": 5368709120,
+    "swap_as_capacity_allowed": false,
+    "model_download_during_job_allowed": false
+  },
+  "classes": {
+    "native_ocr": {
+      "cgroup_memory_max_bytes": 4294967296,
+      "max_attempts": 2,
+      "max_pages_per_batch": 1,
+      "task_timeout_seconds": 300
+    },
+    "local_vlm_small": {
+      "candidate_parameter_range_billions": [
+        2,
+        4
+      ],
+      "quantized": true,
+      "cgroup_memory_max_bytes": 12884901888,
+      "batch_size": 1,
+      "initial_cpu_threads": 2,
+      "context_tokens_target": 4096,
+      "context_tokens_max": 8192,
+      "image_tokens_count_toward_context": true,
+      "max_output_tokens": 2048,
+      "max_attempts": 2,
+      "task_timeout_seconds": 900,
+      "oversize_action": "split_with_page_map_or_explicit_partial_never_silent_truncation",
+      "image_pixels_per_page_max": 2000000,
+      "output_tokens_count_toward_context": true
+    },
+    "external_api_preparation": {
+      "cgroup_memory_max_bytes": 4294967296,
+      "external_provider_allowed": false,
+      "data_authorization_ref": null,
+      "max_input_tokens": 16000,
+      "max_output_tokens": 2000,
+      "max_attempts": 2,
+      "document_budget_usd": null,
+      "batch_budget_usd": null,
+      "price_model_version_ref": null,
+      "eligibility": "requires_explicit_data_policy_and_numeric_budgets"
+    }
+  },
+  "measurement": {
+    "primary_capacity_metric": "dedicated_cgroup_memory_current_and_peak_with_scope_recorded",
+    "report_process_tree_rss_separately": true,
+    "report_pss_when_available": true,
+    "sample_interval_ms_max": 100,
+    "include_cpu_swap_pressure_events_and_cold_warm": true,
+    "runtime_outside_measurement_scope": "INCONCLUSIVE"
+  },
+  "release": {
+    "apply_to_shared_dev": false,
+    "requires_isolated_lab": true,
+    "requires_versioned_benchmark_acceptance": true,
+    "automatic_provider_promotion": false,
+    "runtime_changes_applied": false
+  }
+}
