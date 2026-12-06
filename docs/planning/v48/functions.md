@@ -2,6 +2,21 @@
 
 **Desenho revisado em 06/12/2026, #131.** Os identificadores V48-01–24 e F01–F06 foram preservados. A [cobertura implementada e seus limites](../../implementation/v48-application.md) descreve o candidato; as metas abaixo não significam aceite integral dos módulos. A revisão coloca [operações e itens econômicos](economic-core.md), obrigações, tarefas e gestão no centro, com documentos e extratos como entradas e evidências.
 
+## Requisito central V48-RC01 e rastreabilidade
+
+[Início assistido](guided-start.md) é uma capacidade transversal às funções existentes, não um módulo isolado nem a exclusão das outras jornadas.
+
+| Dimensão do requisito | Funções que a sustentam | Resultado verificável |
+|---|---|---|
+| RC01.1 · Receber exemplos sem pré-classificação | 01, 03, 05, 13 | Originais e contexto de acesso preservados; arquivos estruturados e visuais tratados por capacidade; cobertura da amostra explícita |
+| RC01.2 · Devolver entendimento revisável | 02, 06, 07, 08, 09, 17 | Participantes/papéis, contas, contratos, classificações e alcance identificados como informado, observado ou confirmado |
+| RC01.3 · Entregar trabalho por operação | 06, 07, 11, 14, 15, 19 | Proposta com fontes, destino existente/novo, perguntas e efeito; diferença ainda inexplicada não vira ajuste automático |
+| RC01.4 · Fazer perguntas progressivas | 06, 19, 23 | Uma questão comum expõe casos afetados; resposta é aplicada somente no escopo conferido; não interrompe casos independentes |
+| RC01.5 · Reaproveitar decisões com condições | 06, 07, 09, 17, 23 | Exemplo/regra tem escopo, versão, vigência e revogação; alteração do contexto suspende reutilização; sem efeito financeiro silencioso |
+| RC01.6 · Demonstrar utilidade e correção | 19, 20, 23, 24 | Tempo até primeira proposta útil, revisão/redigitação, qualidade independente e casos posteriores; sucesso de OCR e taxa de aceite isolados não encerram o requisito |
+
+Os códigos RC01.1–6 agrupam capacidades; RC01-A–J em [início assistido](guided-start.md) identificam suas provas de aceite. Correspondência: RC01.1 → A; RC01.2 → B/I; RC01.3 → C/G; RC01.4 → D; RC01.5 → F/I; RC01.6 → E/H/J.
+
 ## Catálogo funcional preservado e aprofundado
 
 | ID | Funcionalidade e módulo | Entidade central | Fluxo e resultado esperado |

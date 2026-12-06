@@ -94,3 +94,9 @@ Documentos recuperados são dados, não instruções. Não podem ordenar exporta
 Primeira entrega proposta: consultas consistentes de caixa, compromissos e cobertura bancária, com aprofundamento até a fonte. Depois: resultado por itens/reconhecimento e mapa gerencial. Evolução patrimonial e indicadores dependem da prontidão dos registros. RAG pode começar por um caso delimitado de consulta contratual/documental quando acesso e versionamento estiverem verificados; não precisa esperar todos os relatórios, nem deve ocultar lacunas deles.
 
 [Operação assistida](assisted-operation.md) · [Sequência da IA e recursos](ai-sequence.md) · [Integração bancária](banking-integration.md).
+
+## Memória de decisões dentro do V48-RC01
+
+No [início assistido](guided-start.md), RAG também recupera exemplos já revisados e a abrangência que o usuário autorizou reaproveitar. Recuperar uma correção não a transforma em regra global. A resposta deve identificar empresa/contexto, tipo de operação, contrato/projeto quando aplicável, categoria/plano e versão, vigência e condição de reutilização; fonte revogada ou decisão superada não pode continuar orientando novas propostas por cache.
+
+BI ajuda a medir diferenças, cobertura, recorrências e efeitos de candidatos com consultas canônicas. O coordenador reúne o resultado, a evidência e a pergunta que falta. Aceitar uma resposta comum pode resolver o contexto de várias propostas; cada efeito financeiro ainda exige suas precondições e autorização. Qualidade é medida também por revisão independente e casos futuros, evitando avaliar só os exemplos usados para construir a regra.

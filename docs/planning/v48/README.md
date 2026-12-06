@@ -6,10 +6,19 @@ A aplicação deve ajudar a saber o que vence, quem precisa agir, quanto há de 
 
 O centro do desenho é a **operação econômica com itens, reconhecimento, obrigações, liquidação e efeitos patrimoniais**, não a fila de PDFs. Entrada manual, contrato, documento e extrato convergem a esse núcleo, preservando a origem. C0 continua sendo a fundação técnica de segurança e consistência. Os módulos M1–M11 são fronteiras de um monólito modular, não onze aplicações para o operador percorrer.
 
+## V48-RC01 · Começar ajudando, a partir de exemplos reais
+
+**O usuário traz documentos e extratos; o DocFlow organiza o contexto observado, prepara propostas fundamentadas e faz poucas perguntas que destravam o trabalho. As decisões revisadas ajudam nas próximas ocorrências, dentro de condições explícitas.** Este é o requisito central de experiência; o núcleo econômico sustenta seus efeitos e a continuidade v47 preserva as ferramentas já úteis.
+
+A primeira jornada tem três momentos: **Recebidos → O que entendemos → Trabalho sugerido**. Não exige cadastrar toda a empresa antes de receber ajuda. Distingue perfil informado, observado e confirmado; uma amostra não representa automaticamente o negócio inteiro. O usuário pode corrigir a interpretação, responder depois ou tratar uma operação manualmente.
+
+[Início assistido e aprendizado contextual](guided-start.md) especifica o requisito, as perguntas, a abrangência das decisões e o aceite. As três superfícies se integram a Home, documentos, bancos e fichas existentes; não substituem o ERP por um novo site com apenas três telas. Proposta aceita, regra de reutilização publicada e automação financeira são decisões diferentes.
+
 ## Roteiro de leitura
 
 | Pergunta | Documento |
 |---|---|
+| Como começar com poucos exemplos e melhorar com decisões revisadas? | [V48-RC01: início assistido](guided-start.md) |
 | Como o ERP representa o negócio e alimenta gestão e patrimônio? | [Núcleo econômico e gerencial](economic-core.md) |
 | O que o operador faz hoje, em que ordem e com qual ajuda? | [Operação assistida](assisted-operation.md) e [fluxos F01–F06](flows.md) |
 | Como extratos, bancos, pagamentos e saldos se integram? | [Integração bancária](banking-integration.md) |

@@ -50,6 +50,8 @@ O aceite integral permanece pendente; PR #132 continua candidata, sem merge.
 
 Revisão documental de 06/12/2026, solicitada pelo usuário: [planejamento v48](../planning/v48/README.md) agora coloca operação econômica, obrigações, trabalho diário e integração bancária no centro. Detalha reconhecimento, patrimônio, continuidade v47, assistência contextual e consultas IA/RAG/BI. **Esses contratos novos estão propostos, não implementados por esta revisão.** O baseline inspecionado continua `019d4069d47156df68debc2f6c6b0179fe05b975`; não há alteração de runtime, dados, v47 ou shared-dev. Próximo trabalho: fatias R0–R3 para continuidade, estrutura, extrato confiável e proposta assistida, antes de apresentar relatórios patrimoniais como completos.
 
+Complemento documental V48-RC01 em 06/12/2026: [início assistido](../planning/v48/guided-start.md) passa a ser requisito central de experiência, com amostra real, entendimento revisável, propostas versionadas, perguntas progressivas e reutilização contextual de decisões. O primeiro recorte integrado atravessa R1–R3, preservando funcionalidades v47. Continua sendo desenho proposto, sem novo runtime ou importação do acervo.
+
 O resumo a seguir conserva o estado da **main**, não descreve o runtime candidato.
 
 ## Resumo executivo da main

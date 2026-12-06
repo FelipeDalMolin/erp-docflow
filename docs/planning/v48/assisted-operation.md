@@ -2,6 +2,12 @@
 
 **Desenho proposto em 06/12/2026, #131.** A recuperação de componentes v47 não constitui aceite desta jornada. Ela precisa ser demonstrada no candidato, com casos reais autorizados, sem alterar registros operacionais apenas para produzir evidência de teste.
 
+## Antes da rotina: aprender o contexto com exemplos
+
+O [requisito central V48-RC01](guided-start.md) define a primeira devolutiva: **Recebidos**, **O que entendemos** e **Trabalho sugerido**. O operador pode começar sem organizar previamente todos os arquivos ou preencher todo o cadastro. O sistema apresenta achados e seu alcance; confirmações esclarecem papéis, contas e referências, e alimentam propostas revisáveis.
+
+A rotina abaixo continua depois dessa entrada e também atende quem já conhece o contexto. Um novo lote não reinicia cadastro nem exige repetir perguntas respondidas ainda válidas. Perguntas aparecem quando desbloqueiam uma decisão; dúvidas com a mesma causa podem ser respondidas em conjunto, com operações afetadas e exceções visíveis. A abrangência da resposta não autoriza confirmar todos os efeitos sugeridos.
+
 ## O ponto de partida é o trabalho pendente
 
 O ERP deve responder: **o que precisa da minha atenção, até quando, quem cuida disso, o que já sabemos e qual é a próxima ação?** A Home reúne obrigações, recebimentos esperados, tarefas, contratos a revisar e exceções bancárias. Documentos alimentam esse trabalho e permanecem acessíveis como fonte; não são pré-requisito artificial para toda ação administrativa.

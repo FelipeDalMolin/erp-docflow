@@ -2,6 +2,14 @@
 
 **Direção vigente desta revisão · 06/12/2026 · candidata #131 / PR #132.** O pedido atual cobre planejamento e index. As fatias abaixo são sequência proposta de implementação; não são funcionalidades entregues por esta edição documental. Não reiniciar o produto nem substituir a v47 por uma interface reduzida.
 
+## Primeiro recorte integrado: V48-RC01
+
+A prioridade de produto é demonstrar [Recebidos → O que entendemos → Trabalho sugerido](guided-start.md), usando uma pequena amostra real autorizada e rotinas completas. Esse recorte atravessa R1/R2/R3: preservar originais, usar leitura existente, conferir conta e cobertura, resolver candidatos, apresentar proposta e confirmar um efeito compreensível. Pode começar com um caso elegível; não exige concluir todos os módulos ou montar um cadastro exaustivo antes da primeira devolutiva.
+
+O preparo R0 seleciona a amostra e reserva ocorrências posteriores da mesma rotina para avaliar reutilização. Primeiro devolver organização/propostas parciais; perguntar somente o contexto que bloqueia a decisão. Depois comprovar uma correção com abrangência escolhida e sua utilidade em ocorrência nova. A proposta permanece registro versionado, com dependências e resultado, não texto descartado após um job.
+
+O protótipo é uma fatia funcional integrada à candidata e às rotinas da v47; três momentos de interação não significam eliminar menus, planilha, calendário, classificação, ativos ou bancos. O aceite combina o [protocolo RC01](guided-start.md) e a [matriz de continuidade](v47-continuity.md). Uma demonstração com valores inventados não substitui o aceite real. Não há execução de importação ou implementação deste recorte nesta revisão documental.
+
 ## Sequência com resultados verificáveis
 
 | Fatia | Trabalho e dependência | Aceite observável | Rastreabilidade existente |
@@ -14,7 +22,7 @@
 | R5 · gestão e conhecimento | Consultas únicas para caixa, resultado, posições, tarefas, projeções e perguntas; busca documental com permissão | Mesmo filtro e corte dão mesmo número no painel e no chat; resultado parcial tem cobertura; cada valor abre registros e fontes | #128; [RAG/BI](analytics-rag.md) |
 | R6 · conexão bancária e automação graduais | Depois do contrato de importação: descobrir cobertura dos bancos usados, adapter somente leitura, sync, autorização, custos e estabilidade | Conectar não significa estar atualizado; interrupção e revogação não apagam histórico; arquivo continua disponível; teste real por conta e período | #127, fatia específica antes do código |
 
-R1 e R2 podem avançar em paralelo após contratos mínimos; sugestões R3 precisam de cadastros e extratos confiáveis. IA documental melhora essa cadeia, sem impedir entrada manual ou bancária. R4/R5 evoluem em recortes úteis; não exigem implementar escrituração completa para oferecer caixa e pendências. Cada fatia mantém navegação e relatórios existentes; nova arquitetura só substitui trecho após equivalência demonstrada.
+R1 e R2 podem avançar em paralelo após contratos mínimos; sugestões R3 precisam de referências suficientes e extratos conferidos para o efeito proposto. Referências ausentes podem ser propostas na própria ficha, sem exigir configuração integral antecipada. IA documental melhora essa cadeia, sem impedir entrada manual ou bancária. R4/R5 evoluem em recortes úteis; não exigem implementar escrituração completa para oferecer caixa e pendências. Cada fatia mantém navegação e relatórios existentes; nova arquitetura só substitui trecho após equivalência demonstrada.
 
 ## Casos que impedem aceite prematuro
 

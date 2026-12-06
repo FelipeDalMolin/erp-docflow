@@ -10,6 +10,8 @@ O núcleo econômico conecta a atividade do negócio a cinco perspectivas que n�
 
 A orientação gerencial considera operação, liquidez, capital de giro, investimento e financiamento. É uma decisão de arquitetura do DocFlow, não uma afirmação de que um autor de finanças prescreveu estas classes de software. As definições de indicadores, fontes e condições de cobertura ficam no [contrato de análises](analytics-rag.md).
 
+A experiência de entrada é o [V48-RC01: exemplos reais, entendimento revisável e trabalho sugerido](guided-start.md). O núcleo descrito aqui sustenta essa ajuda desde o primeiro uso; sua complexidade interna não deve virar exigência de configuração antecipada para o operador.
+
 ## O modelo central e sua autoridade
 
 **EconomicOperation** reúne uma ocorrência de negócio e sua finalidade: aquisição, prestação/consumo de serviço, locação, financiamento, transferência, adiantamento, ajuste ou outro tipo implementado e validado. **EconomicItem** decompõe essa ocorrência em componentes com natureza, datas, valores e dimensões próprias. São nomes lógicos propostos: antes de criar tabelas, o desenho deve ser reconciliado com o domínio e o schema existentes.

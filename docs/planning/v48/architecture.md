@@ -31,6 +31,14 @@ flowchart TB
 
 A confirmação é uma ação de negócio que pode coordenar comandos de mais de um módulo. Não é permissão genérica para uma IA gravar no banco. Transação, idempotência, versão esperada e tratamento de conflito continuam explícitos. [Operação assistida](assisted-operation.md) descreve a superfície única; [integração bancária](banking-integration.md) trata o extrato como entrada independente de OCR.
 
+## Coordenação persistente das propostas
+
+O [V48-RC01](guided-start.md) exige uma responsabilidade explícita de coordenação em M4, articulada com M1/M2/M3/M7/M8/M9/M10. Ela combina leitura, candidatos de correspondência, regras determinísticas, exemplos revisados e consultas de domínio para produzir uma proposta versionada, perguntas e próxima ação. Não é um novo microserviço, outro GED ou uma tabela universal de objetos.
+
+A proposta tem identidade independente do job que a preparou e da operação que poderá ser confirmada. A mesma operação pode receber novas evidências e versões de proposta; repetir leitura não cria nova dívida. A confirmação revalida permissões, fontes, versões e precondições. Mudanças invalidam a parte afetada; fatos já aceitos exigem correção/reversão explícita. [Entidades](entities.md) e [sequência da IA](ai-sequence.md) descrevem o contrato.
+
+O ciclo de adaptação começa com memória de decisões e regras condicionais revisadas. Exemplo recuperado ajuda a sugerir; não autoriza escrita nem treina silenciosamente os pesos de um modelo. Novas versões de plano, contrato, política ou direito de acesso podem retirar a validade da reutilização. O custo de uma pergunta deve ser comparado ao trabalho que ela resolve, preservando perguntas críticas e o caminho manual.
+
 ## Organização física e dependências
 
 O monólito mantém separadas interfaces de entrada, casos de uso, invariantes e adapters. O diretório atual `apps/api/src/erp_docflow_api/v48/` reúne a candidata; decompor responsabilidades deverá ocorrer por fatias verificadas, sem copiar novamente todo o produto. A UI atual e o legado recuperado são inventariados na matriz de continuidade. Diagramas de módulos não significam que já existam pacotes ou tabelas com esses nomes.

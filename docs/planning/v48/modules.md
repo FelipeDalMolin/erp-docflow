@@ -1,5 +1,8 @@
 # Módulos da v48
 
+O [V48-RC01](guided-start.md) atravessa estes módulos: M4 coordena propostas e perguntas; M1/M2/M3 fornecem contexto e observações; M7/M8/M9 validam efeitos; M10 apresenta próximas ações e M11 consulta a base. Os três momentos de entrada assistida não criam outro ERP nem eliminam rotinas da v47.
+
+
 > **Aplicação candidata disponível na #131:** consulte a [cobertura implementada e seus limites](../../implementation/v48-application.md). Este documento permanece o desenho de referência; não representa aceite integral dos módulos.
 
 **Desenho proposto revisto em 06/12/2026 sob a #131.** Preserva os identificadores M1–M11 e evolui #122/#121; as extensões econômicas abaixo não foram implementadas por esta revisão.
@@ -77,7 +80,7 @@ Converter propostas em conhecimento aceito para uma finalidade explícita.
 | Aspecto | Desenho proposto |
 |---|---|
 | Funcionalidades | Conferir campo e fonte, corrigir, resolver ambiguidade, aceitar/rejeitar/adiar, confirmar vínculo e comparar releituras. Preservar motivo, autor e versão do conhecimento. |
-| Entidades | ReviewCase, ReviewDecision, AcceptedSnapshot, EntityLink e EvidenceRef. ContextPackage é entrada transitória versionada; não um cadastro universal. |
+| Entidades | ReviewCase, ReviewDecision, AcceptedSnapshot, EntityLink e EvidenceRef. ContextPackage é entrada de execução transitória e versionada; não um cadastro universal. |
 | Relacionamentos | Caso revisa versão/resultados; decisões são históricas. Snapshot aceito reúne campos para uma finalidade. EntityLink relaciona documento/snapshot a alvo permitido, com estado e evidência. |
 | Comandos e eventos | ConferirCampo, ConfirmarVinculo, AceitarSnapshot, SolicitarComplemento. Evento: DocumentReviewAccepted; efeitos financeiros são validados por M7. Um caso de uso pode coordenar ambos em uma confirmação, explicitando as consequências. |
 | Fluxo | Fonte e proposta com contexto/efeitos → decisão → snapshot/vínculos e comandos elegíveis dos donos. Se fonte/cadastro mudou, mostrar diferença e revalidar. Aceitar só a leitura continua sem efeitos financeiros. |
@@ -201,3 +204,5 @@ Transformar fatos e fontes em apoio à decisão, com totais reconstruíveis e li
 [Cardinalidades e integridade](entities.md) · [Fluxos de trabalho](flows.md) · [Operação assistida](assisted-operation.md) · [Núcleo econômico](economic-core.md).
 
 O aceite funcional usa rotinas reais autorizadas e a matriz de continuidade v47, sem publicar valores/documentos privados. Casos sintéticos apoiam testes técnicos; não substituem a demonstração da utilidade ao operador.
+
+O objeto de execução ContextPackage pode ser transitório; a proposta conserva referências, digests e versões das fontes, regras e contexto usados, sujeitos a acesso e retenção. Reproduzir uma explicação não depende de memória volátil nem autoriza guardar conteúdo privado sem política.

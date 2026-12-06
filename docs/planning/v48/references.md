@@ -12,3 +12,13 @@
 O dado entra por documento, banco, contrato ou declaração. O domínio reconhece sua natureza, as datas de efeito e a empresa responsável. Obrigações acompanham direitos/deveres; liquidações explicam realização financeira; eventos patrimoniais explicam a evolução dos bens e financiamentos. As consultas compõem posições e fluxos com cobertura e linhagem. A automação reduz transcrição e procura; não elimina a necessidade de significado econômico.
 
 Inicialmente, caixa e pendências podem ser úteis com cobertura limitada e explícita. Resultado por competência exige reconhecimento adequado. Posição patrimonial gerencial exige saldos de abertura e eventos. Balanço contábil exige base contábil completa/reconciliada, não apenas PDFs e contas a pagar. Indicadores de retorno e criação de valor só devem aparecer quando suas bases, ajustes e política estiverem identificados, sem preencher falta de informação com zero.
+
+## Referências de interação e correspondência para o início assistido
+
+Consulta em 06/12/2026. O texto anexado pelo usuário é a origem de V48-RC01; as fontes abaixo sustentam partes da experiência, não comprovam que o DocFlow já as implementa.
+
+- [Microsoft HAX — correção eficiente](https://www.microsoft.com/en-us/haxtoolkit/guideline/support-efficient-correction/) e [explicação da ação](https://www.microsoft.com/en-us/haxtoolkit/guideline/make-clear-why-the-system-did-what-it-did/): orientar interfaces que permitem entender e corrigir a atuação da IA. No DocFlow, a explicação deve abrir a evidência e permitir ajustar o efeito proposto.
+- [Paperless-ngx — documentação oficial de correspondência](https://github.com/paperless-ngx/paperless-ngx/blob/dev/docs/advanced_usage.md): associa correspondentes, tipos e etiquetas por métodos configuráveis. É referência de capacidade documental; não é dependência adotada nem modelo suficiente para a operação econômica.
+- [Odoo 19 — modelos de conciliação](https://www.odoo.com/documentation/19.0/applications/finance/accounting/bank/reconciliation_models.html): regras com condições de correspondência e contrapartidas, em modos manual/automático. O DocFlow toma a proposta explicável como referência; eventual automação de efeitos requer política própria, não é herdada dessa comparação.
+
+Recepção de documentos fiscais pode participar do mesmo contexto documental. Emissão integrada, transmissão e apuração própria continuam alternativas a estudar em escopo específico; V48-RC01 não introduz essas capacidades por mencionar documentos fiscais.
