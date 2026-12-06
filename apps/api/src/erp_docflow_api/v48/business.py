@@ -139,6 +139,32 @@ def register(c, actor, company, kind, p):
         )
     else:
         raise HTTPException(404, "Cadastro desconhecido.")
+    if kind == "categories":
+        execute(
+            c,
+            "UPDATE v48_categories SET family=:family WHERE company_id=:c"
+            "ompany AND id=:id",
+            family=p.get("family", ""),
+            company=company,
+            id=identifier,
+        )
+    if kind == "tasks":
+        for field, table in (
+            ("asset_id", "v48_assets"),
+            ("charge_id", "v48_charges"),
+            ("forecast_id", "v48_forecasts"),
+            ("account_id", "v48_accounts"),
+        ):
+            if p.get(field):
+                scoped_entity(c, table, company, p[field])
+                execute(
+                    c,
+                    f"UPDATE v48_tasks SET {field}=:value "
+                    "WHERE company_id=:company AND id=:id",
+                    value=p[field],
+                    company=company,
+                    id=identifier,
+                )
     audit(c, actor, company, "Registered:" + kind, identifier, p)
     return {"id": identifier}
 

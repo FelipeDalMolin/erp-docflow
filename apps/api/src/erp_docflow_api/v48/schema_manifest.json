@@ -2239,6 +2239,14 @@
         "timezone": null,
         "nullable": false,
         "default": "1"
+      },
+      {
+        "name": "family",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "''::text"
       }
     ],
     "pk": {
@@ -4413,6 +4421,38 @@
         "timezone": null,
         "nullable": false,
         "default": "1"
+      },
+      {
+        "name": "asset_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "charge_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "forecast_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "account_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
       }
     ],
     "pk": {
@@ -4427,6 +4467,51 @@
     },
     "unique": [],
     "foreign": [
+      {
+        "name": "v48_tasks_company_id_account_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "account_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_accounts",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_tasks_company_id_asset_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "asset_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_assets",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_tasks_company_id_charge_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "charge_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_charges",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
       {
         "name": "v48_tasks_company_id_contract_id_fkey",
         "constrained_columns": [
@@ -4465,6 +4550,21 @@
         "referred_schema": null,
         "referred_table": "v48_companies",
         "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_tasks_company_id_forecast_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "forecast_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_forecasts",
+        "referred_columns": [
+          "company_id",
           "id"
         ],
         "options": {},
@@ -4768,6 +4868,479 @@
         "comment": null
       }
     ],
+    "indexes": []
+  },
+  {
+    "name": "v48_movement_classifications",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "movement_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "party_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "complement",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "1"
+      },
+      {
+        "name": "updated_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "actor_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_movement_classifications_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_movement_classifications_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      },
+      {
+        "column_names": [
+          "movement_id"
+        ],
+        "name": "v48_movement_classifications_movement_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_movement_classifications_actor_id_fkey",
+        "constrained_columns": [
+          "actor_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_movement_classifications_company_id_movement_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "movement_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_movements",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_movement_classifications_party_id_fkey",
+        "constrained_columns": [
+          "party_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_parties",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_movement_classifications_status_check",
+        "sqltext": "status = ANY (ARRAY['draft'::text, 'reviewed'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_movement_classification_lines",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "classification_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_minor",
+        "type": "BIGINT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "category_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "purpose",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "competence",
+        "type": "DATE",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "cost_center",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "''::text"
+      },
+      {
+        "name": "asset_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "contract_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "charge_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "note",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "''::text"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_movement_classification_lines_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "company_id",
+          "id"
+        ],
+        "name": "v48_movement_classification_lines_company_id_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_movement_classification_l_company_id_classification_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "classification_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_movement_classifications",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_movement_classification_lines_company_id_asset_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "asset_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_assets",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_movement_classification_lines_company_id_category_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "category_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_categories",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_movement_classification_lines_company_id_charge_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "charge_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_charges",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_movement_classification_lines_company_id_contract_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "contract_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_contracts",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [
+      {
+        "name": "v48_movement_classification_lines_amount_minor_check",
+        "sqltext": "amount_minor > 0",
+        "comment": null
+      },
+      {
+        "name": "v48_movement_classification_lines_purpose_check",
+        "sqltext": "purpose = ANY (ARRAY[''::text, 'revenue'::text, 'expense'::text, 'passThrough'::text, 'transfer'::text, 'capital'::text, 'asset'::text, 'other'::text])",
+        "comment": null
+      }
+    ],
+    "indexes": []
+  },
+  {
+    "name": "v48_classification_documents",
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "company_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "line_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "document_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "id"
+      ],
+      "name": "v48_classification_documents_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [
+      {
+        "column_names": [
+          "line_id",
+          "document_id"
+        ],
+        "name": "v48_classification_documents_line_id_document_id_key",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "foreign": [
+      {
+        "name": "v48_classification_documents_company_id_document_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "document_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_documents",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      },
+      {
+        "name": "v48_classification_documents_company_id_line_id_fkey",
+        "constrained_columns": [
+          "company_id",
+          "line_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_movement_classification_lines",
+        "referred_columns": [
+          "company_id",
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
     "indexes": []
   }
 ]

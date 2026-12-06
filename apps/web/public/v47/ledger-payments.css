@@ -1,0 +1,14 @@
+.ledger-payment-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.ledger-payment-toolbar>div{display:flex;gap:.5rem;flex-wrap:wrap}
+.ledger-payment-selection input[type="checkbox"]{width:1.2rem;height:1.2rem;accent-color:var(--accent,#4e7256)}
+.ledger-payment-selection td{vertical-align:top}
+.ledger-payment-selection .textbtn{text-align:left}
+.ledger-payment-selection .table-wrap{max-width:100%;overflow:auto}
+.ledger-payment-pagination{display:flex;align-items:center;justify-content:center;gap:1rem;margin:1rem 0}
+.fh-payment-row{display:flex;align-items:center;gap:.75rem;border-bottom:1px solid #e0e7e3}
+.fh-payment-row>.fh-record{flex:1;min-width:0;border-bottom:0}
+.fh-payment-action{flex-shrink:0;margin-right:.75rem}
+@media(max-width:640px){.fh-payment-row{display:block;padding-bottom:.75rem}.fh-payment-action{margin-left:.75rem}.ledger-payment-toolbar{align-items:flex-start}.ledger-payment-toolbar>div{width:100%}.ledger-payment-toolbar .btn{min-height:2.75rem}.ledger-payment-selection td{min-width:7rem}.ledger-payment-selection th:first-child,.ledger-payment-selection td:first-child{min-width:0}}
+
+.ledger-payment-selection{padding:0 1rem 1rem}.ledger-payment-selection p,.ledger-payment-toolbar{font-size:.875rem}.ledger-payment-selection td,.ledger-payment-selection .textbtn{font-size:.875rem}
+@media(max-width:800px){.ledger-payment-selection table,.ledger-payment-selection tbody{display:block;width:100%;min-width:0}.ledger-payment-selection thead{display:none}.ledger-payment-selection tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid #dce5df;border-radius:.6rem;margin:.75rem 0;padding:.5rem}.ledger-payment-selection td{display:block;min-width:0!important;white-space:normal;text-align:left;border:0;padding:.5rem}.ledger-payment-selection td::before{content:attr(data-label);display:block;font-size:.875rem;color:#52685b;margin-bottom:.35rem}.ledger-payment-selection td:first-child{display:flex;align-items:center;gap:.5rem}.ledger-payment-selection td:first-child::before{margin:0}.ledger-payment-selection td:nth-child(-n+2),.ledger-payment-selection td:last-child{grid-column:1/-1}.ledger-payment-selection td:last-child::before{display:none}.ledger-payment-selection .table-wrap{overflow:visible}.ledger-payment-selection .textbtn{white-space:normal}}

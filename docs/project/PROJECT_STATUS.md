@@ -42,6 +42,12 @@ O mínimo foi ajustado para 12 caracteres por solicitação do usuário; máximo
 Migração aditiva somente no candidato v48; autenticação corporativa e publicação
 pública continuam fora desta entrega.
 
+A avaliação de 05/12/2026 rejeitou a continuidade funcional da primeira interface
+v48. A #131 foi reaberta para recuperar as rotinas v47 na mesma candidata.
+Home, calendário, gráfico, quatro visões do fluxo e composição persistente
+são cobertos pela [matriz de recuperação](../implementation/v48-workspace-recovery.md).
+O aceite integral permanece pendente; PR #132 continua candidata, sem merge.
+
 O resumo a seguir conserva o estado da **main**, não descreve o runtime candidato.
 
 ## Resumo executivo da main

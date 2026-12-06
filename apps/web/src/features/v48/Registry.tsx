@@ -20,10 +20,12 @@ export function EntityForm({
   kind,
   onClose,
   existing,
+  initial,
 }: {
   kind: string;
   onClose: () => void;
   existing?: Row;
+  initial?: Row;
 }) {
   const { company, state, reload, notify } = useApp();
   const [error, setError] = useState("");
@@ -71,6 +73,7 @@ export function EntityForm({
         };
       if (kind === "categories")
         p = {
+          family: val("family"),
           name: val("name"),
           direction: val("direction"),
           code: val("code") || null,
@@ -94,6 +97,10 @@ export function EntityForm({
         };
       if (kind === "tasks")
         p = {
+          asset_id: val("asset_id") || null,
+          charge_id: val("charge_id") || null,
+          forecast_id: val("forecast_id") || null,
+          account_id: val("account_id") || null,
           title: val("title"),
           due_on: val("due_on") || null,
           document_id: val("document_id") || null,
@@ -158,7 +165,7 @@ export function EntityForm({
             }
             required
             maxLength={300}
-            defaultValue={existing?.title || existing?.name || ""}
+            defaultValue={existing?.title || existing?.name || initial?.title || ""}
             autoFocus
           />
         </Field>
@@ -294,6 +301,7 @@ export function EntityForm({
         )}
         {kind === "categories" && (
           <>
+            <Field label="Grupo do plano de contas"><input name="family" maxLength={160}/></Field>
             <div className="form-grid">
               <Field label="Código gerencial">
                 <input name="code" />
@@ -344,17 +352,21 @@ export function EntityForm({
               type="date"
               name="expected_on"
               required
-              defaultValue={today()}
+              defaultValue={initial?.due_on || today()}
             />
           </Field>
         )}
         {kind === "tasks" && (
           <>
             <Field label="Prazo">
-              <input type="date" name="due_on" />
+              <input type="date" name="due_on" defaultValue={initial?.due_on || ""} />
             </Field>
-            {select("document_id", state.documents, "Documento relacionado")}
-            {select("contract_id", state.contracts, "Contrato relacionado")}
+            {select("document_id", state.documents, "Documento relacionado", initial?.document_id)}
+            {select("contract_id", state.contracts, "Contrato relacionado", initial?.contract_id)}
+            {select("asset_id", state.assets, "Ativo relacionado", initial?.asset_id)}
+            {select("charge_id", state.charges, "Parcela relacionada", initial?.charge_id)}
+            {select("forecast_id", state.forecasts, "Previsão relacionada", initial?.forecast_id)}
+            {select("account_id", state.accounts, "Conta relacionada", initial?.account_id)}
           </>
         )}
         {["assets", "contracts", "forecasts", "tasks"].includes(kind) && (

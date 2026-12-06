@@ -10,6 +10,7 @@ export default defineConfig([
     "dist",
     "coverage",
     "public/assets/pdfjs",
+    "public/vendor/amcharts5-5.22.0",
     "src/vite-env.d.ts",
   ]),
   {

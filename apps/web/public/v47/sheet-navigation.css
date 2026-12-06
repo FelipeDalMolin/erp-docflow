@@ -1,0 +1,83 @@
+.sheet-grid-tools{background:#f8fbfd;border-top:1px solid #bccedb;border-bottom:1px solid #bccedb;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;color:#294c63}
+.sheet-grid-tools .grid-column-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sheet-grid-tools button,.sheet-grid-tools select{border:1px solid #a5bdcc;background:#fff;border-radius:5px;min-height:38px;padding:7px 11px;font-size:14px;color:#294c63}
+.sheet-grid-tools button:hover:not(:disabled){background:#e4eff6}.sheet-grid-tools button:disabled{opacity:.45;cursor:default}.sheet-grid-tools label{font-size:14px;display:flex;gap:8px;align-items:center}.sheet-grid-tools select{max-width:200px}.sheet-grid-tools [data-grid-focus]{margin-left:auto}
+.sheet-grid-tools [data-grid-visible]{width:100%;font-size:13px;line-height:1.4;color:#486577}.sheet-grid-tools [data-grid-rail]{height:18px;overflow-x:scroll;overflow-y:hidden;width:100%;scrollbar-color:#7997ac #e2ebf1}.sheet-grid-tools [data-grid-rail]>div{height:1px}
+.grid-formula-bar{display:flex;align-items:center;gap:12px;padding:9px 16px;background:#fff;border-bottom:1px solid #c6d5df;min-height:54px}.grid-formula-bar>span{font-size:14px;line-height:1.5;flex:1;color:#35546a}.grid-formula-bar button{font-size:14px;border:1px solid #b8cbd7;border-radius:5px;padding:8px 12px;white-space:nowrap;color:#294c63}.grid-formula-bar button:disabled{opacity:.45}
+.grid-key-guide{padding:12px 16px;font-size:13px;line-height:1.6;background:#edf3f7;color:#486577;border-top:1px solid #c6d5df}.grid-key-guide kbd{font:inherit;font-weight:600}
+.workbook-panel .cash-sheet{border-collapse:separate;border-spacing:0;font-size:14px;table-layout:auto;width:max-content}.workbook-panel .cash-sheet th,.workbook-panel .cash-sheet td{min-width:126px;height:42px;border:0;border-right:1px solid #d8e2e9;border-bottom:1px solid #d8e2e9;font-size:14px}.workbook-panel .cash-sheet th:first-child{min-width:250px;width:250px;max-width:250px;font-size:14px;box-shadow:2px 0 0 #b6cbd8}.workbook-panel .cash-sheet td>button{font-size:14px;min-height:42px;padding:10px 12px}.workbook-panel .cash-sheet .period-total{min-width:142px;font-size:14px;background:#e8f0f6!important;box-shadow:-2px 0 0 #b6cbd8}.workbook-panel .cash-sheet thead th{font-size:14px}.workbook-panel .cash-sheet thead b{font-size:16px}.workbook-panel .cash-sheet thead small{font-size:12px}.workbook-panel .cash-sheet .sheet-section th{font-size:12px;line-height:1.5;letter-spacing:.025em}.workbook-panel .cash-sheet .zero{color:#7b8d98}
+.workbook-panel .cash-sheet [data-grid-cell]{cursor:cell;outline-offset:-3px}.workbook-panel .cash-sheet .grid-active{outline:3px solid #2469a0!important;outline-offset:-3px;box-shadow:inset 0 0 0 4px #fff!important}.workbook-panel .cash-sheet .grid-active-row>th{border-left:4px solid #2469a0}.workbook-panel .cash-sheet .grid-active-heading{box-shadow:inset 0 -4px #2469a0}.workbook-panel .cash-sheet .sheet-expand{min-height:42px}
+.workbook-panel .sheet-caption p,.workbook-panel .sheet-legend,.workbook-panel .sheet-control-label,.workbook-panel .range-fields label,.workbook-panel .range-fields input,.workbook-panel .range-fields select,.workbook-panel .range-group>span,.workbook-panel .range-group button,.workbook-panel .range-actions select,.workbook-panel .range-actions button{font-size:14px}.workbook-panel .sheet-badge{font-size:12px}.workbook-panel .range-actions>span{font-size:13px}.workbook-panel .sheet-scroll{scrollbar-gutter:stable;max-height:620px;overscroll-behavior-x:contain;scroll-padding-left:250px;scroll-padding-right:142px}
+.workbook-panel.sheet-focused{position:fixed;inset:12px;z-index:35;margin:0;display:flex;flex-direction:column;background:#fff;box-shadow:0 10px 80px #132c4566;overflow:hidden}.workbook-panel.sheet-focused> :not(.sheet-grid-tools):not(.grid-formula-bar):not(.sheet-scroll):not(.grid-key-guide){display:none!important}.workbook-panel.sheet-focused>.sheet-scroll{flex:1;min-height:0;max-height:none}.workbook-panel.sheet-focused>.sheet-grid-tools,.workbook-panel.sheet-focused>.grid-formula-bar,.workbook-panel.sheet-focused>.grid-key-guide{flex-shrink:0}
+.grid-cell-detail{font-size:16px;line-height:1.65}.grid-cell-detail .cell-value{font-size:28px;font-variant-numeric:tabular-nums;margin:15px 0;color:#294c63}.grid-cell-detail .cell-sources{display:flex;flex-direction:column;gap:8px;margin:20px 0}.grid-cell-detail .cell-source{display:flex;gap:16px;align-items:center;text-align:left;padding:14px;border:1px solid #c6d6df;border-radius:6px;background:#fff}.grid-cell-detail .cell-source>span{flex:1;min-width:0;overflow-wrap:anywhere}.grid-cell-detail .cell-source small{display:block;font-size:13px;line-height:1.6;color:#586e7c}.grid-cell-detail .cell-source strong{font-size:15px;white-space:nowrap}.grid-cell-detail .cell-explanation{padding:12px;background:#eff4f8;border-radius:6px;color:#486577;font-size:14px}
+@media(min-width:1100px){.planning-totals{grid-template-columns:repeat(6,minmax(0,1fr))}.planning-totals strong{font-size:19px}.planning-totals>div{padding:15px 12px}}
+@media(max-width:700px){.sheet-grid-tools{padding:10px;gap:9px}.sheet-grid-tools .grid-column-nav{width:100%}.sheet-grid-tools label{flex:1;min-width:0}.sheet-grid-tools select{min-width:0;width:100%}.sheet-grid-tools button{min-height:42px;padding:8px}.sheet-grid-tools [data-grid-focus]{margin-left:0}.grid-formula-bar{padding:9px 10px;flex-wrap:wrap}.grid-formula-bar>span{min-width:140px}.workbook-panel .cash-sheet th:first-child{min-width:140px;width:140px;max-width:140px}.workbook-panel .cash-sheet .period-total{position:static}.workbook-panel .cash-sheet th,.workbook-panel .cash-sheet td{min-width:120px}.workbook-panel .sheet-scroll{scroll-padding-left:140px;scroll-padding-right:0}.workbook-panel .cash-sheet .sheet-section th{max-width:140px}.workbook-panel.sheet-focused{inset:0;border-radius:0}.workbook-panel .sheet-caption{flex-wrap:wrap}.workbook-panel .sheet-legend{flex-direction:row;flex-wrap:wrap}.grid-key-guide{font-size:12px;padding:8px 10px}.grid-cell-detail .cell-source{flex-wrap:wrap}}
+
+.grid-query-context{width:100%;font-size:14px;line-height:1.5;font-weight:600;color:#294c63}
+
+/* One query owns dates, account, column scale and the optional timeline. */
+.sheet-query-fields{display:flex;flex-wrap:wrap;gap:12px;width:100%;align-items:end}
+.sheet-query-fields .range-fields{flex:1 1 480px;grid-template-columns:minmax(140px,1fr) minmax(135px,1fr) minmax(135px,1fr) auto}
+.sheet-query-fields>label{flex:1 1 170px;max-width:260px}
+.sheet-query-fields label,.sheet-query-fields .range-fields label{display:flex;flex-direction:column;align-items:stretch;gap:5px;font-size:12px}
+.sheet-query-fields input,.sheet-query-fields select{max-width:none;width:100%;min-height:38px}
+.sheet-column-tools{display:flex;flex-wrap:wrap;align-items:center;gap:9px;width:100%}
+.sheet-column-label{font-size:12px;color:#486577}
+.sheet-grid-tools>.sheet-period-settings{width:100%;background:transparent;border:0;border-top:1px solid #cddce6}
+.sheet-grid-tools>.sheet-period-settings>summary{padding:10px 0 0;font-size:13px}
+.sheet-grid-tools>.sheet-period-settings[open]>summary{border:0}
+.sheet-timeline{padding:4px 0 8px}
+.sheet-reconciliation-summary{display:flex;align-items:center;gap:16px;padding:14px 18px;background:#edf5ee;border-top:1px solid #d1dfd4;color:#355642}
+.sheet-reconciliation-summary.has-difference{background:#fff8e9;color:#6d5421;border-color:#ead8ab}
+.sheet-reconciliation-summary>div{flex:1;min-width:0}
+.sheet-reconciliation-summary b,.sheet-reconciliation-summary span,.sheet-reconciliation-summary small{display:block;line-height:1.5}
+.sheet-reconciliation-summary b{font-size:14px}.sheet-reconciliation-summary span{font-size:13px;margin:3px 0}.sheet-reconciliation-summary small{font-size:12px}
+.workbook-panel .cash-sheet .difference-row>th,.workbook-panel .cash-sheet .difference-row>td{background:#fff8e9;color:#765619;font-weight:650;border-top:1px solid #ead8ab}
+.workbook-panel .cash-sheet .settled-row>th,.workbook-panel .cash-sheet .settled-row>td{background:#edf5ee;color:#355642}
+.workbook-panel .cash-sheet .sheet-empty-detail td{height:auto;padding:8px 16px}
+@media(max-width:700px){.sheet-query-fields .range-fields{flex-basis:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sheet-query-fields>label{max-width:none}.sheet-query-fields .range-fields>label:first-child{grid-column:1/-1}.sheet-query-fields .range-fields>.btn{grid-column:1/-1}.sheet-column-label{display:none}.sheet-reconciliation-summary{align-items:start;flex-direction:column;gap:9px;padding:12px}.sheet-column-tools>.grid-column-nav{width:100%}.sheet-column-tools .grid-scale{width:100%}.sheet-column-tools>[data-grid-visible]{width:100%}}
+
+.sheet-period-settings{background:#f8fbfd;border-top:1px solid #d4e0e8}.sheet-period-settings>summary{cursor:pointer;padding:14px 18px;font-size:14px;font-weight:650;color:#294c63;line-height:1.6}.sheet-period-settings>summary>span{font-weight:400;margin-left:14px;color:#486577}.sheet-period-settings[open]>summary{border-bottom:1px solid #d4e0e8}.sheet-period-settings>summary:focus-visible{outline:3px solid #2469a0;outline-offset:-3px}@media(max-width:700px){.sheet-period-settings>summary>span{display:block;margin-left:16px}}
+.workbook-panel .cash-sheet tbody .period-total{padding:0}.workbook-panel .cash-sheet tbody th{line-height:1.4}.workbook-panel .cash-sheet .sheet-expand{line-height:1.4}
+
+/* One navigation bar owns the selected column and its scale. */
+.sheet-grid-tools{gap:10px;padding:12px 16px;background:#edf4f8}
+.sheet-grid-tools .grid-column-nav{flex-wrap:nowrap;gap:0;border:1px solid #9bb5c7;border-radius:7px;background:#fff;overflow:hidden}
+.sheet-grid-tools .grid-column-nav button{width:42px;min-height:42px;border:0;border-radius:0;padding:0;font-size:29px;line-height:1}
+.sheet-grid-tools .grid-column-nav select{width:185px;max-width:none;min-height:42px;border:0;border-left:1px solid #d5e1e9;border-right:1px solid #d5e1e9;border-radius:0;font-weight:650;text-align:center;padding:8px}
+.sheet-grid-tools .grid-scale{display:flex;gap:0;padding:3px;border:1px solid #bdcfdb;border-radius:7px;background:#e0eaf1}
+.sheet-grid-tools .grid-scale button{border:0;min-width:48px;background:transparent}
+.sheet-grid-tools .grid-scale button.active{background:#294f68;color:#fff;box-shadow:0 1px 3px #294f6820}
+.sheet-grid-tools .grid-scale .grid-scale-zoom{font-size:23px;line-height:1;min-width:38px;background:#fff;color:#294f68;font-weight:600}
+.sheet-grid-tools .grid-scale .grid-scale-zoom:first-child{margin-right:4px}.sheet-grid-tools .grid-scale .grid-scale-zoom:last-child{margin-left:4px}
+.grid-drill-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sheet-grid-tools [data-grid-visible]{width:auto;font-size:12px;margin-left:auto;white-space:nowrap}
+.sheet-grid-tools [data-grid-focus]{margin-left:auto}
+.sheet-grid-tools [data-grid-rail]{height:12px}
+.sheet-grid-tools [data-grid-rail][hidden]{display:none}
+.workbook-panel .cash-sheet .period-total{position:static;box-shadow:none;min-width:126px}
+.workbook-panel .cash-sheet thead .period-total{position:sticky;right:auto;top:0;z-index:3}
+.workbook-panel .cash-sheet thead .period-total small{display:block;font-weight:400;margin-top:4px}
+.workbook-panel .sheet-scroll{scroll-padding-right:0}
+.workbook-panel .cash-sheet thead .sheet-column-open{min-height:76px;padding:10px 8px 25px}
+@media(max-width:700px){.sheet-grid-tools .grid-column-nav{width:100%}.sheet-grid-tools .grid-column-nav select{flex:1;width:auto}.sheet-grid-tools .grid-column-nav button{flex:0 0 44px}.sheet-grid-tools .grid-scale{flex:1}.sheet-grid-tools .grid-scale button{flex:1}.sheet-grid-tools [data-grid-visible]{margin-left:0}.sheet-grid-tools [data-grid-focus]{margin-left:auto}.grid-drill-actions{flex:1}.grid-drill-actions button{flex:1}.workbook-panel.sheet-focused>.grid-key-guide{display:none}}
+
+.sheet-earlier-pending{margin:16px;border:1px solid #dacda8;border-radius:6px;background:#fffbef;padding:14px;color:#645435}.sheet-earlier-pending>summary{cursor:pointer;font-size:14px;font-weight:600}.sheet-earlier-pending>summary span{display:block;font-weight:400;margin-top:7px;line-height:1.5}.sheet-earlier-pending>p{font-size:14px;line-height:1.5}.sheet-earlier-pending .planning-agenda-item{font-size:14px}
+
+.sheet-grid-tools .btn.primary{background:#345f47;color:#fff;border-color:#345f47}.sheet-grid-tools .btn.primary:hover:not(:disabled){background:#244b35;color:#fff}.sheet-grid-tools .btn.primary:focus-visible{outline:3px solid #2469a0;outline-offset:2px}
+@media(max-width:700px){.workbook-panel.sheet-focused>.sheet-grid-tools{max-height:50vh;overflow-y:auto}}
+
+.sheet-reading-line{padding:10px 16px;color:#5c6c75;font-size:13px;line-height:1.5}
+.sheet-reading-notes{border-top:1px solid #d8e2e9}.sheet-reading-notes>summary{padding:12px 16px;font-size:14px;cursor:pointer;color:#35546a}.sheet-reading-notes .sheet-note{display:block;max-width:none;margin:0}
+.workbook-panel .cash-sheet .difference-row.is-clear>th,.workbook-panel .cash-sheet .difference-row.is-clear>td{background:#f7f9fa;color:#48606f;font-weight:400}
+.planning-totals{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.planning-totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Direction headers carry their totals and expand their account groups. */
+.workbook-panel .cash-sheet .plan-direction :is(th,td){font-size:14px;font-weight:700;border-top:1px solid #afc2cc}
+.workbook-panel .cash-sheet .plan-direction.entry-row :is(th,td){background:#e6f0e9;color:var(--df-income-text)}
+.workbook-panel .cash-sheet .plan-direction.exit-row :is(th,td){background:#f6eae6;color:var(--df-expense-text)}
+.workbook-panel .cash-sheet .plan-subtotal.entry-row :is(th,td){background:#f0f6f2}
+.workbook-panel .cash-sheet .plan-subtotal.exit-row :is(th,td){background:#fbf2ef}
+.workbook-panel .cash-sheet .plan-result :is(th,td){background:#dae8f1;color:#254a62;font-weight:700;border-top:2px solid #7e9fb4;border-bottom:2px solid #7e9fb4}
+.workbook-panel .cash-sheet :is(.plan-direction,.plan-result) button{font-weight:inherit;color:inherit}

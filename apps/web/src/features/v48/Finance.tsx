@@ -189,17 +189,19 @@ export function SettlementForm({
   onClose,
   initialCharge,
   initialMovement,
+  initialMovements,
 }: {
   onClose: () => void;
   initialCharge?: Row;
   initialMovement?: Row;
+  initialMovements?: Row[];
 }) {
   const { state, company, reload, notify } = useApp();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [direction, setDirection] = useState(
     initialCharge?.direction ||
-      (initialMovement?.amount_minor > 0 ? "receivable" : "payable"),
+      ((initialMovement || initialMovements?.[0])?.amount_minor > 0 ? "receivable" : "payable"),
   );
   const [method, setMethod] = useState(initialMovement ? "bank" : "bank");
   const [allocations, setAllocations] = useState([
@@ -209,7 +211,7 @@ export function SettlementForm({
     },
   ]);
   const [movements, setMovements] = useState<string[]>(
-    initialMovement ? [initialMovement.id] : [],
+    initialMovements?.map(m => m.id) || (initialMovement ? [initialMovement.id] : []),
   );
   const eligible = state.charges.filter(
     (x) => x.direction === direction && x.balance_minor > 0,

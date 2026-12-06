@@ -2,6 +2,8 @@
 
 > **Aplicação candidata disponível na #131:** consulte a [cobertura implementada e seus limites](../../implementation/v48-application.md). Este documento permanece o desenho de referência; não representa aceite integral dos módulos.
 
+> **Continuidade reaberta:** consulte a [recuperação da interface e das rotinas v47](../../implementation/v48-workspace-recovery.md). A candidata deve evoluir a experiência existente; o planejamento não autoriza reduzir suas funcionalidades.
+
 **Proposta revisável · 05/12/2026 · Issue #122 · envelope #121.**
 
 A v48 reorganiza o desenho do ERP: núcleo com invariantes, módulos de negócio com donos claros e IA documental integrada por contratos. Esta pasta consolida apenas o desenho saneado do dossiê privado. Não contém documentos financeiros, manifestações do acervo, credenciais ou cópia da prévia com dados.

@@ -67,6 +67,7 @@ class RecurrenceInput(Command):
 
 
 class CategoryInput(Command):
+    family: str = Field(default="", max_length=160)
     name: Text
     direction: Literal["payable", "receivable", "both"] = "both"
     code: str | None = Field(default=None, max_length=100)
@@ -148,6 +149,10 @@ class ForecastInput(Command):
 
 
 class TaskInput(Command):
+    asset_id: UUID | None = None
+    charge_id: UUID | None = None
+    forecast_id: UUID | None = None
+    account_id: UUID | None = None
     title: Text
     due_on: date | None = None
     document_id: UUID | None = None
@@ -225,3 +230,26 @@ class CloseInput(Command):
 class GeneratedInput(Command):
     review_id: UUID
     title: Text
+
+
+class MovementClassificationLine(Command):
+    amount_minor: Minor
+    category_id: UUID | None = None
+    purpose: Literal[
+        "", "revenue", "expense", "passThrough", "transfer", "capital", "asset", "other"
+    ] = ""
+    competence: date | None = None
+    cost_center: str = Field(default="", max_length=160)
+    asset_id: UUID | None = None
+    contract_id: UUID | None = None
+    charge_id: UUID | None = None
+    note: str = Field(default="", max_length=1000)
+    document_ids: list[UUID] = Field(default_factory=list, max_length=30)
+
+
+class MovementClassificationInput(Command):
+    expected_version: int = Field(ge=0)
+    status: Literal["draft", "reviewed"]
+    party_id: UUID | None = None
+    complement: str = Field(default="", max_length=1000)
+    lines: list[MovementClassificationLine] = Field(min_length=1, max_length=50)

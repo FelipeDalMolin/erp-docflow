@@ -313,6 +313,12 @@ def state(company_id: UUID, actor=Depends(current_actor)):
             "tasks",
             "obligations",
             "settlements",
+            "movement_classifications",
+            "movement_classification_lines",
+            "classification_documents",
+            "allocations",
+            "matches",
+            "links",
             "transfers",
             "closings",
         ):
@@ -345,7 +351,7 @@ def state(company_id: UUID, actor=Depends(current_actor)):
             c,
             (
                 "SELECT * FROM v48_movements WHERE company_id=:company "
-                "ORDER BY happened_on DESC,row_number DESC LIMIT 10000"
+                "ORDER BY happened_on DESC,row_number DESC"
             ),
             company=company_id,
         )
@@ -391,6 +397,29 @@ def state(company_id: UUID, actor=Depends(current_actor)):
             "external_provider": False,
         }
         return result
+
+
+@app.post("/api/v48/movements/{identifier}/classification")
+def classify_movement(
+    identifier: UUID,
+    payload: schemas.MovementClassificationInput,
+    company_id: UUID,
+    actor=Depends(current_actor),
+    key: str = Header(alias="Idempotency-Key"),
+):
+    from .classification import classify
+
+    p = payload.model_dump(mode="json")
+    with transaction() as c:
+        return command(
+            c,
+            actor,
+            company_id,
+            key,
+            "movement:classify",
+            {"id": str(identifier), **p},
+            lambda: classify(c, actor, company_id, identifier, p),
+        )
 
 
 REGISTER_MODELS = {

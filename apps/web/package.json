@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/pdf-assets.mjs && tsc -b && vite build",
+    "build": "node scripts/workspace-styles.mjs && node scripts/pdf-assets.mjs && tsc -b && vite build",
     "lint": "eslint .",
     "test": "vitest run",
     "typecheck": "tsc -b --pretty false"

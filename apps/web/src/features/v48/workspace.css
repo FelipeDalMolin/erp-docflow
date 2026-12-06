@@ -1,0 +1,41 @@
+/* v47 workspace identity, with v48 server-backed forms and session controls. */
+:root{color:#233d34;background:#f6f5f0}
+.v48-app{background:#f6f5f0;color:#233d34}
+.v48-sidebar{background:#142e25;color:#d5dfd5;width:238px}
+.v48-sidebar .nav-group a.active{background:#365b48;color:#fff;box-shadow:inset 3px 0 #b7cc9c}
+.v48-sidebar .nav-group a:hover{background:#254537}
+.v48-sidebar .brand{font-family:inherit}
+.v48-sidebar .brand-logo{border:1px solid #779685;background:transparent;color:#a8cbb7}
+.v48-topbar{background:#fcfcf8;border-color:#e2e6dd;gap:16px;flex-wrap:wrap;min-height:76px;height:auto;padding-top:12px;padding-bottom:12px}
+.v48-page-head h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-1px;color:#233e30}
+.v48-app button.primary,.v48-app button.workspace-add{background:#315640;border-color:#315640;color:#fff}
+.v48-app .v48-panel{border-color:#dce3d8}
+.workspace-search{background:#f5f6f0;color:#657361;border:1px solid #e0e5d9;font-size:12px;font-weight:400;display:flex;align-items:center;gap:10px;min-width:190px;flex:1;max-width:340px;text-align:left}
+.workspace-search kbd{margin-left:auto;font-size:10px;border:1px solid #dce1d6;padding:1px 5px;border-radius:4px}
+.workspace-add{white-space:nowrap}
+.workspace-search-input{width:100%;padding:13px;border:1px solid #cad6c8;border-radius:6px;margin-bottom:16px}
+.workspace-search-results{max-height:65vh;overflow:auto}
+.workspace-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.workspace-quick-grid button{background:white;color:#233d34;border:1px solid #dce3d8;text-align:left;padding:22px 18px;border-radius:8px}
+.workspace-quick-grid button:hover{background:#f3f6ed;border-color:#98ac8f}
+.workspace-quick-grid small,.record-link small{display:block;font-size:12px;font-weight:400;color:#6b7864;margin-top:7px}
+.record-summary{padding:12px 0 22px}.record-amount{font-size:32px;font-weight:500;color:#315640}
+.record-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}.record-fields dt{font-size:12px;color:#76816f}.record-fields dd{margin:4px 0 0;overflow-wrap:anywhere}
+.record-section{border-top:1px solid #e2e6dd;margin-top:24px;padding-top:20px}.record-section h3{font-size:14px;margin-bottom:14px}
+.record-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:transparent;color:#35533a;border:0;border-bottom:1px solid #e8ede3;border-radius:0;padding:15px 5px;font-weight:400}
+.record-link:hover{background:#f5f7ef}.record-link strong{white-space:nowrap;font-weight:500}
+.v48-workspace #main{max-width:1650px;width:100%;margin:0 auto}
+.restored-workspace{min-height:60vh}
+.classification-line{border:1px solid #dce3d8;border-radius:8px;padding:18px;margin:18px 0}.classification-line h3{font-size:14px}.classification-line details{margin-top:15px}.classification-totals{display:flex;gap:30px;flex-wrap:wrap;padding:18px;background:#edf2e6;border-radius:8px;margin-bottom:18px}.classification-totals strong{display:block}
+@media(max-width:1100px){.v48-topbar .session-info{font-size:11px;gap:7px}.v48-topbar .local-pill{display:none}.workspace-search{min-width:140px}.workspace-search kbd{display:none}}
+@media(max-width:700px){.workspace-search{min-width:0;font-size:11px;padding:9px}.v48-topbar .company-switch{flex:1}.v48-topbar .session-info{width:100%;justify-content:flex-end}.workspace-quick-grid,.record-fields{grid-template-columns:1fr}.workspace-add{padding:9px;font-size:11px}.v48-workspace #main{padding:22px 14px}.v48-modal.wide{width:calc(100vw - 16px);max-width:none}.record-link{flex-wrap:wrap}.record-amount{font-size:26px}}
+
+@media(max-width:700px){
+  .v48-topbar{gap:10px;display:grid;grid-template-columns:34px minmax(0,1fr) auto}
+  .v48-topbar .company-switch{min-width:0}.v48-topbar .company-switch select{min-width:0;max-width:100%}
+  .v48-topbar .workspace-search{grid-column:1 / 3;width:100%;max-width:none;min-height:38px;white-space:nowrap}
+  .v48-topbar .workspace-add{grid-column:3;min-height:38px}
+  .v48-topbar .session-info{grid-column:1 / -1}
+}
+.workspace-balance-note{font-size:12px;color:#6b7864;line-height:1.7;margin:20px 0}
+@media(max-width:700px){.v48-topbar .company-switch{grid-column:2 / -1}}

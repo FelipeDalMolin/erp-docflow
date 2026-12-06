@@ -12,17 +12,24 @@ import { Registry, EntityForm } from "./Registry";
 import { Banking } from "./Banking";
 import { Planning } from "./Planning";
 import { Reports } from "./Reports";
-import { Overview, Operations } from "./Overview";
+import { Operations } from "./Overview";
+import { RestoredWorkspace } from "./RestoredWorkspace";
+import { WorkspaceSearch } from "./WorkspaceSearch";
+import { WorkspaceActions } from "./WorkspaceActions";
+import { openRecord } from "./actions";
 import "./v48.css";
+import "./workspace.css";
 
 const groups = [
   {
     title: "ROTINA",
     items: [
-      ["/", "◈", "Visão geral"],
+      ["/", "⌂", "Home"],
+      ["/flow", "▥", "Fluxo de caixa"],
+      ["/activities", "▣", "Obrigações e atividades"],
       ["/inbox", "↙", "Caixa de entrada"],
       ["/documents", "▤", "Documentos"],
-      ["/obligations", "⇄", "Obrigações"],
+      ["/obligations", "⇄", "Parcelas e baixas"],
       ["/banking", "≋", "Bancos e conciliação"],
       ["/planning", "□", "Planejamento"],
     ],
@@ -61,6 +68,7 @@ export function V48App() {
   const [version, setVersion] = useState("");
   const location = useLocation();
   const navigate = useNavigate();
+  useEffect(() => { if(document.scrollingElement)document.scrollingElement.scrollTop=0; }, [location.pathname]);
   useEffect(() => {
     let live = true;
     bootstrapSession()
@@ -126,6 +134,7 @@ export function V48App() {
   function go(path: string) {
     setMenu(false);
     navigate(path);
+
   }
   async function logout() {
     await api("/auth/logout", { method: "POST" });
@@ -158,7 +167,7 @@ export function V48App() {
     );
   const path = location.pathname;
   let page;
-  if (path === "/") page = <Overview />;
+  if (["/", "/flow", "/activities"].includes(path)) page = <RestoredWorkspace view={path === "/flow" ? "flow" : path === "/activities" ? "activities" : "home"} />;
   else if (path === "/inbox" || path === "/documents")
     page = <Documents inbox={path === "/inbox"} />;
   else if (/^\/documents\/[a-f0-9-]+$/.test(path))
@@ -210,7 +219,7 @@ export function V48App() {
           </div>
           <div className="workspace-name">
             <span className="workspace-dot" />
-            Ambiente de avaliação
+            Operação da empresa
           </div>
           <nav aria-label="Menu principal">
             {groups.map((g) => (
@@ -286,6 +295,8 @@ export function V48App() {
                 +
               </button>
             </div>
+            <WorkspaceSearch />
+            <button className="primary workspace-add" onClick={() => openRecord("add")}>+ Adicionar</button>
             <div className="session-info">
               <span className="local-pill">● Local</span>
               <span>{session.name}</span>
@@ -307,6 +318,7 @@ export function V48App() {
             <span>Originais preservados. Decisões rastreáveis.</span>
           </footer>
         </div>
+        <WorkspaceActions key={company + path} />
         {toast && (
           <div className="v48-toast" role="status">
             {toast}

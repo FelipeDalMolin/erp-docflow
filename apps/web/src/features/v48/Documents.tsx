@@ -17,7 +17,7 @@ const kinds: Record<string, string> = {
   other: "Outro",
 };
 
-function Upload({ onClose }: { onClose: () => void }) {
+export function Upload({ onClose }: { onClose: () => void }) {
   const { company, reload, notify } = useApp();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);

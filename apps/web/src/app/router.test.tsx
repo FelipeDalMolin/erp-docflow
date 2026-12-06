@@ -75,7 +75,7 @@ describe("v48 persistent application navigation", () => {
     renderRoute();
     expect(
       await screen.findByRole("heading", {
-        name: "Seu trabalho, a partir das fontes",
+        name: "Home · Pendências",
       }),
     ).toBeInTheDocument();
     expect(

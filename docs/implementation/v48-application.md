@@ -6,6 +6,11 @@ Este documento descreve o candidato executável. O desenho completo permanece
 em [planejamento v48](../planning/v48/README.md); integração na `main`, aceite
 humano e publicação no ambiente estável são estados separados.
 
+> **Correção de continuidade (05/12/2026):** a primeira interface foi rejeitada
+> pelo usuário por regressão frente à v47. A [recuperação do workspace](v48-workspace-recovery.md)
+> documenta os componentes restaurados, sua persistência e as lacunas restantes.
+> Disponibilidade técnica não constitui aceite integral da evolução.
+
 ## Resultado testável
 
 Aplicação React/FastAPI, PostgreSQL e armazenamento compatível com S3 próprios.
