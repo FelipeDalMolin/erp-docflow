@@ -204,6 +204,7 @@ Quando aplicável, também deve aparecer em:
 | [ADR-0020](0020-main-ruleset-human-review-and-merge.md) | Aceito | ruleset da `main` em dois cutovers, revisão humana e squash-only |
 | [ADR-0021](0021-shared-dev-and-worktree-ownership.md) | Aceito | checkout canônico como owner do `shared-dev`; worktrees isoladas |
 | [ADR-0022](0022-living-documentation-and-implementation-traceability.md) | Proposto | documentação viva e rastreabilidade da implementação |
+| [ADR-0023](0023-private-v48-application-candidate.md) | Proposto | candidato privado v48 com persistência, IA local e acesso SSH isolados |
 
 O catálogo oferece navegação. O [ADR Index](../traceability/adr-index.md) mantém relações, decisão curta e gatilho de revisão.
 

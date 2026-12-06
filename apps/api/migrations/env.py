@@ -9,12 +9,14 @@ from sqlalchemy import engine_from_config, pool
 
 from erp_docflow_api.configuration import get_database_url
 from erp_docflow_api.persistence.postgresql.metadata import metadata
+from erp_docflow_api.v48.metadata import register_schema
 
 config = context.config
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
+register_schema(metadata)
 target_metadata = metadata
 
 

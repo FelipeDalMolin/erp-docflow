@@ -223,6 +223,8 @@ class IntakeOccurrenceRecord:
     document_version_id: UUID | None
     file_object_id: UUID | None
     audit_event_id: UUID | None
+    candidate_storage_bucket: str | None = None
+    candidate_storage_key: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -279,14 +281,21 @@ def _occurrence(row: Mapping[str, Any]) -> IntakeOccurrenceRecord:
         document_version_id=row["document_version_id"],
         file_object_id=row["file_object_id"],
         audit_event_id=row["audit_event_id"],
+        candidate_storage_bucket=row.get("candidate_storage_bucket"),
+        candidate_storage_key=row.get("candidate_storage_key"),
     )
 
 
 class MaterializationRepository:
     """Issue #39 repository operations within a caller-owned transaction."""
 
-    def __init__(self, session: Session) -> None:
+    def __init__(
+        self, session: Session, *, classification: str = CLASSIFICATION
+    ) -> None:
+        if classification not in {CLASSIFICATION, "private_evaluation"}:
+            raise PersistenceContractError("unsupported data classification")
         self._session = session
+        self._classification = classification
 
     def reserve_occurrence(
         self,
@@ -307,7 +316,7 @@ class MaterializationRepository:
             "correlation_id": correlation_id,
             "state": "RESERVED",
             "lock_version": 1,
-            "classification": CLASSIFICATION,
+            "classification": self._classification,
         }
         statement = (
             postgresql_insert(document_intake_occurrences)
@@ -417,6 +426,11 @@ class MaterializationRepository:
             "updated_at": sa.func.now(),
         }
         if candidate_storage_bucket is not None or candidate_storage_key is not None:
+            if row["candidate_storage_key"] is not None and (
+                candidate_storage_key != row["candidate_storage_key"]
+                or candidate_storage_bucket != row["candidate_storage_bucket"]
+            ):
+                raise PersistenceContractError("candidate storage is immutable")
             values.update(
                 candidate_storage_bucket=candidate_storage_bucket,
                 candidate_storage_key=candidate_storage_key,
@@ -496,6 +510,20 @@ class MaterializationRepository:
         version_identifier = version_id or uuid4()
         file_identifier = file_object_id or uuid4()
         event_identifier = audit_event_id or uuid4()
+        if (
+            len(
+                {
+                    envelope_identifier,
+                    version_identifier,
+                    file_identifier,
+                    event_identifier,
+                }
+            )
+            != 4
+        ):
+            raise PersistenceContractError(
+                "materialization result IDs must be distinct"
+            )
         now = datetime.now(UTC)
 
         self._session.execute(
@@ -505,7 +533,7 @@ class MaterializationRepository:
                 origin_occurrence_id=occurrence_id,
                 current_version_id=version_identifier,
                 state="MATERIALIZED",
-                classification=CLASSIFICATION,
+                classification=occurrence_row["classification"],
                 lock_version=1,
                 created_at=now,
                 updated_at=now,
@@ -540,7 +568,7 @@ class MaterializationRepository:
                 intake_detected_mime=descriptor.intake_detected_mime,
                 mime_mismatch=descriptor.mime_mismatch,
                 integrity_state=descriptor.integrity_state,
-                classification=CLASSIFICATION,
+                classification=occurrence_row["classification"],
                 verified_at=descriptor.verified_at,
                 created_at=now,
             )
@@ -560,7 +588,7 @@ class MaterializationRepository:
                 correlation_id=occurrence_row["correlation_id"],
                 causation_id=occurrence_id,
                 source=OPERATION,
-                classification=CLASSIFICATION,
+                classification=occurrence_row["classification"],
                 occurred_at=now,
             )
         )
@@ -644,10 +672,8 @@ class MaterializationRepository:
             .join(
                 audit_events,
                 sa.and_(
-                    audit_events.c.tenant_id
-                    == document_intake_occurrences.c.tenant_id,
-                    audit_events.c.id
-                    == document_intake_occurrences.c.audit_event_id,
+                    audit_events.c.tenant_id == document_intake_occurrences.c.tenant_id,
+                    audit_events.c.id == document_intake_occurrences.c.audit_event_id,
                 ),
             )
             .where(

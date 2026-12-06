@@ -219,3 +219,6 @@ __marimo__/
 
 # Local experiment evidence; bundles are regenerated and verified by the harness.
 /.artifacts/experiments/
+
+# pnpm workspace dependencies; installed from the committed lockfile.
+/node_modules/

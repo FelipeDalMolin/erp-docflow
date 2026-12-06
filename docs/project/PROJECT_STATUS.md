@@ -15,7 +15,46 @@ Este documento responde apenas **onde o projeto está agora, qual é o próximo 
 > permanece na etapa 4 da #104. Para o estado e o gate correntes deste
 > checkpoint, prevalecem este snapshot e a #104.
 
-## Resumo executivo
+## Candidato privado v48 — 2026-12-05
+
+**Autorização posterior específica:** [#131](https://github.com/FelipeDalMolin/erp-docflow/issues/131).
+O usuário solicitou implementar e disponibilizar a aplicação na worktree do
+docflow-host, preservando v47/shared-dev. A branch `feature/issue-131-v48-app`
+combina as dependências de desenho/recursos das #122/#123 com API, UI,
+PostgreSQL e S3 privados. O runtime candidato é separado da main canônica.
+
+O escopo documental anterior da #121 não limita essa execução nova. Os gates
+de merge/cutover da #104 continuam distintos: esta execução não aceita ADRs,
+não integra a #40 e não atualiza shared-dev ou v47.
+
+O candidato usa o acervo real de 109 ocorrências, com leitura/revisão, cadastros,
+contratos, parcelas, importação de extratos, alocações, reversões e fechamento.
+Revisões e efeitos financeiros não foram aceitos automaticamente no acervo real.
+[Cobertura e evidências](../implementation/v48-application.md) e
+[acesso/operacao](../implementation/v48-operations.md) registram limites e provas.
+O estado servido é identificado por `version.json` e `release.json`; PR/CI não
+substituem a verificação da versão em execução.
+
+Continuidade autorizada em 05/12/2026 na #131: login permanente por usuário/senha
+no endereço HTTPS privado, com troca inicial, recuperação local pelo operador,
+limites persistentes de tentativas e revogação das sessões na troca de senha.
+O mínimo foi ajustado para 12 caracteres por solicitação do usuário; máximo 128.
+Migração aditiva somente no candidato v48; autenticação corporativa e publicação
+pública continuam fora desta entrega.
+
+A avaliação de 05/12/2026 rejeitou a continuidade funcional da primeira interface
+v48. A #131 foi reaberta para recuperar as rotinas v47 na mesma candidata.
+Home, calendário, gráfico, quatro visões do fluxo e composição persistente
+são cobertos pela [matriz de recuperação](../implementation/v48-workspace-recovery.md).
+O aceite integral permanece pendente; PR #132 continua candidata, sem merge.
+
+Revisão documental de 06/12/2026, solicitada pelo usuário: [planejamento v48](../planning/v48/README.md) agora coloca operação econômica, obrigações, trabalho diário e integração bancária no centro. Detalha reconhecimento, patrimônio, continuidade v47, assistência contextual e consultas IA/RAG/BI. **Esses contratos novos estão propostos, não implementados por esta revisão.** O baseline inspecionado continua `019d4069d47156df68debc2f6c6b0179fe05b975`; não há alteração de runtime, dados, v47 ou shared-dev. Próximo trabalho: fatias R0–R3 para continuidade, estrutura, extrato confiável e proposta assistida, antes de apresentar relatórios patrimoniais como completos.
+
+Complemento documental V48-RC01 em 06/12/2026: [início assistido](../planning/v48/guided-start.md) passa a ser requisito central de experiência, com amostra real, entendimento revisável, propostas versionadas, perguntas progressivas e reutilização contextual de decisões. O primeiro recorte integrado atravessa R1–R3, preservando funcionalidades v47. Continua sendo desenho proposto, sem novo runtime ou importação do acervo.
+
+O resumo a seguir conserva o estado da **main**, não descreve o runtime candidato.
+
+## Resumo executivo da main
 
 ```text
 Phase 0: encerrada e integrada à main
