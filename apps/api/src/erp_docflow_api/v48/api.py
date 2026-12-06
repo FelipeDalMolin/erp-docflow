@@ -23,8 +23,7 @@ from fastapi import (
 )
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
 from pydantic import Field, SecretStr
 from sqlalchemy.exc import IntegrityError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -32,6 +31,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import banking, business, documents, passwords, schemas, storage
 from .boundary import BodyLimitMiddleware
 from .db import audit, execute, jdump, one, rows, transaction, uid
+from .frontend import mount_frontend
 from .pdf_fields import display as display_review_field
 from .relations import router as relations_router
 from .security import command, current_actor, login, scope, scoped_entity, token_hash
@@ -1101,14 +1101,4 @@ def generate(
 app.include_router(relations_router)
 
 dist = Path(os.environ.get("DOCFLOW_V48_WEB_DIST", "/nonexistent"))
-if (dist / "assets").exists():
-    app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
-
-
-@app.get("/{path:path}")
-def frontend(path: str):
-    if path.startswith(("api/", "assets/")):
-        raise HTTPException(404, "Rota não encontrada.")
-    if not (dist / "index.html").is_file():
-        raise HTTPException(503, "Build da aplicação indisponível.")
-    return FileResponse(dist / "index.html")
+mount_frontend(app, dist)
