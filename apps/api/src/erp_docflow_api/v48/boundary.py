@@ -11,6 +11,8 @@ class BodyLimitMiddleware:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or scope["method"] in ("GET", "HEAD"):
             return await self.app(scope, receive, send)
+        auth = scope.get("path", "").startswith("/api/v48/auth/")
+        limit = min(self.limit, 4096) if auth else self.limit
         headers = dict(scope.get("headers", []))
         try:
             length = int(headers.get(b"content-length", b"0"))
@@ -22,13 +24,13 @@ class BodyLimitMiddleware:
             )(scope, receive, send)
         chunks = []
         size = 0
-        while length <= self.limit:
+        while length <= limit:
             message = await receive()
             if message["type"] == "http.disconnect":
                 return
             chunk = message.get("body", b"")
             size += len(chunk)
-            if size > self.limit:
+            if size > limit:
                 break
             chunks.append(chunk)
             if not message.get("more_body", False):
@@ -47,6 +49,9 @@ class BodyLimitMiddleware:
                     return await receive()
 
                 return await self.app(scope, replay, send)
-        await JSONResponse({"detail": "Arquivo excede o limite de 20 MiB."}, 413)(
-            scope, receive, send
+        detail = (
+            "Dados de acesso excedem o limite."
+            if auth
+            else "Arquivo excede o limite de 20 MiB."
         )
+        await JSONResponse({"detail": detail}, 413)(scope, receive, send)

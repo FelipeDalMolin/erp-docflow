@@ -1,8 +1,10 @@
 """Local operator commands; access links are secrets and must not enter logs."""
 
 import argparse
+import getpass
 import hashlib
 import json
+import secrets
 from pathlib import Path, PureWindowsPath
 
 from . import documents, storage
@@ -89,6 +91,13 @@ def main():
     access = sub.add_parser("access-url")
     access.add_argument("--port", type=int, default=15182)
     access.add_argument("--user", default="operador")
+    password = sub.add_parser("set-password")
+    password.add_argument("--user", default="operador")
+    password.add_argument(
+        "--temporary",
+        action="store_true",
+        help="Generate an initial password, requiring a personal change",
+    )
     ingest = sub.add_parser("ingest")
     ingest.add_argument("profile")
     args = parser.parse_args()
@@ -96,6 +105,28 @@ def main():
         bootstrap()
         storage.provision()
         print(json.dumps({"ready": True}))
+    elif args.command == "set-password":
+        from .passwords import set_operator_password
+
+        if args.temporary:
+            password = secrets.token_urlsafe(24)
+        else:
+            password = getpass.getpass("Nova senha (15 a 128 caracteres): ")
+            if password != getpass.getpass("Confirme a senha: "):
+                raise SystemExit("As senhas não coincidem")
+        set_operator_password(args.user, password, reset_required=args.temporary)
+        if args.temporary:
+            print(
+                json.dumps(
+                    {
+                        "username": args.user,
+                        "initial_password": password,
+                        "change_required": True,
+                    }
+                )
+            )
+        else:
+            print("Senha definida. Sessões anteriores encerradas.")
     elif args.command == "access-url":
         if not 1024 <= args.port <= 65535:
             raise SystemExit("Invalid port")

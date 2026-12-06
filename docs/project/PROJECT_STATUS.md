@@ -35,6 +35,12 @@ Revisões e efeitos financeiros não foram aceitos automaticamente no acervo rea
 O estado servido é identificado por `version.json` e `release.json`; PR/CI não
 substituem a verificação da versão em execução.
 
+Continuidade autorizada em 05/12/2026 na #131: login permanente por usuário/senha
+no endereço HTTPS privado, com troca inicial, recuperação local pelo operador,
+limites persistentes de tentativas e revogação das sessões na troca de senha.
+Migração aditiva somente no candidato v48; autenticação corporativa e publicação
+pública continuam fora desta entrega.
+
 O resumo a seguir conserva o estado da **main**, não descreve o runtime candidato.
 
 ## Resumo executivo da main

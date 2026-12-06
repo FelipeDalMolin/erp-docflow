@@ -5,6 +5,7 @@ description = "Backend mínimo do ERP DocFlow"
 readme = "README.md"
 requires-python = ">=3.13.14,<3.14"
 dependencies = [
+  "argon2-cffi>=25.1.0,<26",
   "alembic>=1.18.5,<1.19",
   "fastapi>=0.139.2,<0.140",
   "pydantic>=2.13.4,<3",

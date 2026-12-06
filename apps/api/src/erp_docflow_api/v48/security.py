@@ -16,23 +16,34 @@ def token_hash(token):
 def current_actor(request: Request):
     token = request.cookies.get("docflow_v48_session", "")
     if not token or len(token) > 256:
-        raise HTTPException(401, "Abra a aplicação pelo acesso privado do laboratório.")
+        raise HTTPException(401, "Entre com seu usuário e senha.")
     with transaction() as c:
         row = one(
             c,
             (
-                "SELECT u.*, s.csrf FROM v48_sessions s JOIN v48_users u\n  "
-                "          ON u.id=s.user_id WHERE s.digest=:digest AND "
+                "SELECT u.*, s.csrf, coalesce(p.reset_required,false) "
+                "AS password_change_required FROM v48_sessions s "
+                "JOIN v48_users u ON u.id=s.user_id "
+                "LEFT JOIN v48_password_credentials p ON p.user_id=u.id "
+                "WHERE s.digest=:digest AND "
                 "s.expires_at>now() AND u.active"
             ),
             digest=token_hash(token),
         )
     if not row:
-        raise HTTPException(401, "Sessão expirada. Reabra o acesso privado.")
+        raise HTTPException(
+            401, "Sessão expirada. Entre novamente com usuário e senha."
+        )
     if request.method not in ("GET", "HEAD"):
         supplied = request.headers.get("x-csrf-token", "")
         if not secrets.compare_digest(supplied, row["csrf"]):
             raise HTTPException(403, "Token de sessão inválido. Recarregue a página.")
+    if row["password_change_required"] and request.url.path not in {
+        "/api/v48/me",
+        "/api/v48/auth/password/change",
+        "/api/v48/auth/logout",
+    }:
+        raise HTTPException(403, "Defina sua senha pessoal antes de continuar.")
     return row
 
 
@@ -69,43 +80,54 @@ def issue_login_token(c, user_id):
     return token
 
 
+def issue_session(c, user_id):
+    session = secrets.token_urlsafe(36)
+    execute(
+        c,
+        """INSERT INTO v48_sessions(digest,user_id,csrf,expires_at)
+        VALUES(:digest,:user,:csrf,:expires)""",
+        digest=token_hash(session),
+        user=user_id,
+        csrf=secrets.token_urlsafe(32),
+        expires=datetime.now(UTC) + timedelta(hours=12),
+    )
+    return session
+
+
 def login(token):
     if not isinstance(token, str) or not 20 <= len(token) <= 128:
         raise HTTPException(401, "Acesso inválido ou expirado.")
     with transaction() as c:
+        candidate = one(
+            c,
+            "SELECT user_id FROM v48_login_tokens WHERE digest=:digest",
+            digest=token_hash(token),
+        )
+        if candidate:
+            # Lock user before token, matching password rotation and recovery.
+            one(
+                c,
+                "SELECT id FROM v48_users WHERE id=:user FOR UPDATE",
+                user=candidate["user_id"],
+            )
         row = one(
             c,
-            (
-                "SELECT t.* FROM v48_login_tokens t JOIN v48_users u ON "
-                "u.id=t.user_id\n            WHERE t.digest=:digest AND "
-                "t.expires_at>now() AND t.used_at IS NULL AND u.active\n    "
-                "        FOR UPDATE OF t"
-            ),
+            """SELECT t.* FROM v48_login_tokens t
+            JOIN v48_users u ON u.id=t.user_id
+            WHERE t.digest=:digest AND t.expires_at>now()
+            AND t.used_at IS NULL AND u.active FOR UPDATE OF t""",
             digest=token_hash(token),
         )
         if not row:
             raise HTTPException(
-                401, "Acesso já utilizado ou expirado. Gere outro link pelo SSH."
+                401, "Link expirado ou utilizado. Entre com usuário e senha."
             )
         execute(
             c,
             "UPDATE v48_login_tokens SET used_at=now() WHERE digest=:digest",
             digest=token_hash(token),
         )
-        session = secrets.token_urlsafe(36)
-        csrf = secrets.token_urlsafe(32)
-        execute(
-            c,
-            (
-                "INSERT INTO v48_sessions(digest,user_id,csrf,expires_at) "
-                "VALUES(:digest,:user,:csrf,:expires)"
-            ),
-            digest=token_hash(session),
-            user=row["user_id"],
-            csrf=csrf,
-            expires=datetime.now(UTC) + timedelta(hours=12),
-        )
-    return session
+        return issue_session(c, row["user_id"])
 
 
 def command(c, actor, company, key, name, payload, action):

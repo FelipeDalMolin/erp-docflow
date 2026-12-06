@@ -2,8 +2,10 @@ import { AppContext } from "./context";
 import { useCallback, useEffect, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { api, setCsrf, query } from "./api";
+import { bootstrapSession } from "./auth";
+import { LoginForm, PasswordForm } from "./Auth";
 import type { Session, State } from "./api";
-import { ErrorBox } from "./ui";
+import { ErrorBox, Modal } from "./ui";
 import { Documents, DocumentDetail } from "./Documents";
 import { Obligations } from "./Finance";
 import { Registry, EntityForm } from "./Registry";
@@ -13,29 +15,6 @@ import { Reports } from "./Reports";
 import { Overview, Operations } from "./Overview";
 import "./v48.css";
 
-let sessionRequest: Promise<Session> | undefined;
-function bootstrap() {
-  if (!sessionRequest)
-    sessionRequest = (async () => {
-      const params = new URLSearchParams(window.location.hash.slice(1));
-      const token = params.get("access");
-      if (token) {
-        window.history.replaceState(
-          null,
-          "",
-          window.location.pathname + window.location.search,
-        );
-        await api("/auth/login", {
-          method: "POST",
-          body: JSON.stringify({ token }),
-        });
-      }
-      const me = await api("/me");
-      setCsrf(me.csrf);
-      return me;
-    })();
-  return sessionRequest;
-}
 const groups = [
   {
     title: "ROTINA",
@@ -74,6 +53,8 @@ export function V48App() {
   const [state, setState] = useState<State | null>(null);
   const [error, setError] = useState("");
   const [authError, setAuthError] = useState("");
+  const [authReady, setAuthReady] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(false);
   const [toast, setToast] = useState("");
   const [menu, setMenu] = useState(false);
   const [newCompany, setNewCompany] = useState(false);
@@ -82,14 +63,17 @@ export function V48App() {
   const navigate = useNavigate();
   useEffect(() => {
     let live = true;
-    bootstrap()
+    bootstrapSession()
       .then((s) => {
         if (live) {
           setSession(s);
           setCompany(s.companies[0]?.id || "");
         }
       })
-      .catch((e) => live && setAuthError(e.message));
+      .catch((e) => {
+        if (live && e.message !== "Entre com seu usuário e senha.") setAuthError(e.message);
+      })
+      .finally(() => live && setAuthReady(true));
     fetch("/version.json")
       .then((r) => r.json())
       .then((v) => live && setVersion(v.commit || ""))
@@ -107,7 +91,7 @@ export function V48App() {
   }, [company]);
   useEffect(() => {
     let live = true;
-    if (!company) return;
+    if (!company || session?.password_change_required) return;
     api("/state" + query(company))
       .then((s) => live && setState(s))
       .catch((e) => live && setError(e.message));
@@ -120,12 +104,25 @@ export function V48App() {
       live = false;
       clearInterval(interval);
     };
-  }, [company]);
+  }, [company, session?.password_change_required]);
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(""), 7000);
     return () => clearTimeout(timer);
   }, [toast]);
+  useEffect(() => {
+    function expired() {
+      setSession(null); setState(null); setCompany(""); setCsrf("");
+      setPasswordOpen(false); setAuthReady(true);
+      setAuthError("Sua sessão terminou. Entre novamente com usuário e senha.");
+    }
+    window.addEventListener("v48:session-expired", expired);
+    return () => window.removeEventListener("v48:session-expired", expired);
+  }, []);
+  function signedIn(next: Session) {
+    setSession(next); setCompany(next.companies[0]?.id || "");
+    setAuthError(""); setAuthReady(true); setState(null);
+  }
   function go(path: string) {
     setMenu(false);
     navigate(path);
@@ -134,34 +131,19 @@ export function V48App() {
     await api("/auth/logout", { method: "POST" });
     window.location.replace("/");
   }
-  if (!session)
-    return (
-      <div className="v48-login">
-        <div className="login-card">
-          <div className="brand-logo">D</div>
-          <p className="eyebrow">ERP DOCFLOW · V48</p>
-          <h1>
-            {authError ? "Acesso privado ao ambiente" : "Abrindo seu ambiente…"}
-          </h1>
-          {authError ? (
-            <>
-              <p>
-                Use o atalho de acesso da v48. Ele abre o túnel SSH e emite um
-                link de uso único para sua sessão.
-              </p>
-              <ErrorBox error={authError} />
-              <p className="muted">
-                Se você já está no docflow-host, gere o acesso para a porta
-                5182. No Windows, use a porta local 15182.
-              </p>
-            </>
-          ) : (
-            <p>Conferindo a sessão…</p>
-          )}
-          <small>Aplicação independente · v47 e shared-dev preservados</small>
-        </div>
-      </div>
-    );
+  if (!authReady) return <div className="v48-login"><div className="login-card">
+    <h1>Abrindo seu ambiente…</h1><p>Conferindo a sessão…</p>
+  </div></div>;
+  if (!session) return <LoginForm initialError={authError} onSignedIn={signedIn} />;
+  if (session.password_change_required) return <div className="v48-login">
+    <div className="login-card"><div className="brand-logo">D</div>
+      <p className="eyebrow">ERP DOCFLOW · V48</p>
+      <h1>Defina sua senha pessoal</h1>
+      <p>Este é seu primeiro acesso. A senha que você escolher servirá no Windows e no celular.</p>
+      <PasswordForm session={session} onChanged={signedIn} />
+      <button className="text-button" onClick={() => logout().catch(e => setAuthError(e.message))}>Sair</button>
+      <ErrorBox error={authError} />
+    </div></div>;
   if (!state)
     return (
       <div className="v48-login">
@@ -307,6 +289,7 @@ export function V48App() {
             <div className="session-info">
               <span className="local-pill">● Local</span>
               <span>{session.name}</span>
+              <button className="text-button" onClick={() => setPasswordOpen(true)}>Minha senha</button>
               <button
                 className="text-button"
                 onClick={() => logout().catch((e) => setError(e.message))}
@@ -335,6 +318,13 @@ export function V48App() {
               ×
             </button>
           </div>
+        )}
+        {passwordOpen && (
+          <Modal title="Trocar minha senha" onClose={() => setPasswordOpen(false)}>
+            <PasswordForm session={session} onChanged={next => {
+              setSession(next); setPasswordOpen(false); setToast("Senha atualizada.");
+            }} />
+          </Modal>
         )}
         {newCompany && (
           <EntityForm kind="companies" onClose={() => setNewCompany(false)} />

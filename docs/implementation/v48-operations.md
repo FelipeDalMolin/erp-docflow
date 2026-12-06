@@ -5,39 +5,75 @@ Código: branch `feature/issue-131-v48-app` na worktree dedicada do docflow-host
 O candidato inclui as dependências documentais/de recursos das #122/#123.
 Não houve merge na main nem alteração da v47 ou shared-dev.
 
-## Endereços e autenticação
+## Endereço fixo e login
 
-| Local de uso | Endereço | Como chega ao serviço |
-|---|---|---|
-| Navegador no docflow-host | `http://127.0.0.1:5182/` | Loopback do servidor |
-| Navegador no Windows | `http://127.0.0.1:15182/` | Túnel SSH para `127.0.0.1:5182` no servidor |
-| Índice de planejamento no Windows | `http://127.0.0.1:15181/` | Dossiê separado da aplicação |
+No Windows e no celular conectados à tailnet, use o endereço HTTPS privado da
+v48 informado no canal privado. O formulário pede usuário e senha. A senha
+pessoal funciona nos dois dispositivos; não há necessidade de solicitar links
+de sessão. Ao expirar a sessão de 12 horas, basta entrar novamente.
 
-`localhost` sempre significa a máquina na qual o navegador está executando.
-Digitar a porta 5182 no Windows não acessa o loopback do servidor remoto.
+O primeiro acesso usa uma senha inicial entregue pelo operador e exige definir
+uma senha pessoal antes de consultar dados do ERP. A senha inicial não tem o
+prazo de cinco minutos dos links antigos e deixa de funcionar após a troca.
+Use de 15 a 128 caracteres; espaços e Unicode são preservados. Não há troca
+periódica obrigatória. O menu **Minha senha** exige a senha atual e encerra
+as sessões anteriores nos demais dispositivos.
 
-No Windows, execute `tools/v48_app/Abrir-DocFlow-v48.cmd` (ou o `.ps1`).
-O atalho utiliza a configuração SSH existente `docflow-ops`, mantém o túnel em
-segundo plano e emite um link descartável. Não armazena senha nem imprime token.
-A sessão dura até 12 horas; reexecute o atalho se a sessão expirar.
+A sessão usa cookie HttpOnly, SameSite=Strict e Secure quando servida por HTTPS.
+Comandos autenticados exigem CSRF. A senha é armazenada como hash Argon2id com
+salt aleatório (64 MiB, três passagens, paralelismo 1); duas verificações de hash
+podem executar simultaneamente. A API limita credenciais a 4 KiB e registra
+limites de oito tentativas por usuário e 60 por origem em 15 minutos no banco,
+incluindo tentativas malsucedidas. As respostas não distinguem usuário inexistente,
+senha incorreta ou conta inativa.
 
-Túnel manual, em PowerShell no Windows, mantendo essa janela aberta:
+### Definição e recuperação pelo operador
 
-```powershell
-ssh -N -L 127.0.0.1:15182:127.0.0.1:5182 docflow-ops
-```
-
-No terminal Linux do docflow-host, o launcher privado emite o acesso para
-o navegador do próprio servidor:
+No terminal do docflow-host, o comando abaixo pede a senha sem ecoá-la:
 
 ```bash
 python3 /home/ops/Documents/Codex/v48-app-private/run_private.py \
   /home/ops/Documents/Codex/v48-app-private/venv/bin/python \
-  -m erp_docflow_api.v48.cli access-url --port 5182
+  -m erp_docflow_api.v48.cli set-password --user operador
 ```
 
-Use `--port 15182` para abrir o link no Windows com túnel ativo. O link é secreto,
-vale cinco minutos e só pode ser utilizado uma vez. Não copiá-lo para Issues ou logs.
+A opção `--temporary` gera uma senha inicial aleatória com troca obrigatória;
+sua saída é secreta e deve ser entregue somente ao titular, nunca em Issues,
+PRs, arquivos públicos ou logs. Redefinir a senha revoga todas as sessões e
+links anteriores. O usuário responsável continua sendo o mesmo ator do ERP,
+com as mesmas empresas e permissões. Não há cadastro público ou recuperação por e-mail.
+
+### Acesso local e contingência
+
+| Local de uso | Endereço | Transporte |
+|---|---|---|
+| Navegador no docflow-host | `http://127.0.0.1:5182/` | Loopback do servidor |
+| Navegador no Windows com túnel | `http://127.0.0.1:15182/` | SSH para o loopback do servidor |
+| Índice de planejamento no Windows | `http://127.0.0.1:15181/` | Dossiê separado da aplicação |
+
+`localhost` refere-se à máquina do navegador. O túnel alternativo pode ser
+iniciado no Windows com `ssh -N -L 127.0.0.1:15182:127.0.0.1:5182 docflow-ops`,
+quando o alias SSH estiver configurado. O formulário de senha também funciona
+nessa origem. O atalho e `access-url` continuam disponíveis como contingência
+do operador; não são o caminho cotidiano. Tokens de contingência conservam
+cinco minutos/uso único e nunca são armazenados em logs.
+
+A exposição continua privada via Tailscale Serve, restrita na política da
+tailnet aos dispositivos autorizados e à porta da v48. Não há publicação
+Cloudflare/Funnel, SSO corporativo nem autenticação multifator dentro do ERP.
+
+### Verificação do login
+
+A extensão da #131 foi validada com 106 testes backend, 18 frontend,
+lint/typecheck/build e comparação de migrations/metadados. Os testes novos
+cobrem entrada/saída/retorno, cookie HTTPS, troca obrigatória inicial, revogação
+de sessões/links, CSRF/origem, respostas genéricas, limites concorrentes e
+preservação de passphrases Unicode. Bancos/buckets de testes são separados
+da empresa operacional. Verificar também a release servida após disponibilizar.
+
+Referências: [Argon2id](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+e [autenticação](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+da OWASP; [API argon2-cffi](https://argon2-cffi.readthedocs.io/en/stable/howto.html).
 
 ## Persistência, serviços e release
 

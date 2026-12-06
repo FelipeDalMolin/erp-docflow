@@ -21,13 +21,15 @@ from fastapi import (
     Response,
     UploadFile,
 )
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import Field
+from pydantic import Field, SecretStr
 from sqlalchemy.exc import IntegrityError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import banking, business, documents, schemas, storage
+from . import banking, business, documents, passwords, schemas, storage
 from .boundary import BodyLimitMiddleware
 from .db import audit, execute, jdump, one, rows, transaction, uid
 from .pdf_fields import display as display_review_field
@@ -73,6 +75,13 @@ async def request_boundary(request, call_next):
     return response
 
 
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request, exc):
+    if request.url.path.startswith("/api/v48/auth/"):
+        return JSONResponse({"detail": "Dados de acesso inválidos."}, status_code=422)
+    return await request_validation_exception_handler(request, exc)
+
+
 @app.exception_handler(IntegrityError)
 async def constraint_error(request, exc):
     return JSONResponse(
@@ -111,18 +120,71 @@ class Login(schemas.Command):
     token: str = Field(min_length=20, max_length=128)
 
 
-@app.post("/api/v48/auth/login")
-def sign_in(p: Login, response: Response):
-    session = login(p.token)
+def session_cookie(response, request, session):
     response.set_cookie(
         "docflow_v48_session",
         session,
         max_age=43200,
         httponly=True,
         samesite="strict",
-        secure=False,
+        secure=request.url.scheme == "https",
         path="/",
     )
+
+
+@app.post("/api/v48/auth/login")
+def sign_in(p: Login, request: Request, response: Response):
+    session_cookie(response, request, login(p.token))
+    return {"ok": True}
+
+
+class PasswordLogin(schemas.Command):
+    username: str = Field(min_length=1, max_length=128)
+    password: SecretStr
+
+
+class PasswordChange(schemas.Command):
+    current_password: SecretStr
+    new_password: SecretStr
+
+
+def password_transport(request):
+    if request.url.scheme != "https" and request.url.hostname not in {
+        "localhost",
+        "127.0.0.1",
+        "::1",
+        "testserver",
+    }:
+        raise HTTPException(403, "Use o endereço HTTPS para entrar.")
+
+
+@app.post("/api/v48/auth/password")
+def password_sign_in(p: PasswordLogin, request: Request, response: Response):
+    password_transport(request)
+    session = passwords.password_login(
+        p.username,
+        p.password.get_secret_value(),
+        request.client.host if request.client else "unknown",
+    )
+    session_cookie(response, request, session)
+    return {"ok": True}
+
+
+@app.post("/api/v48/auth/password/change")
+def password_change(
+    p: PasswordChange,
+    request: Request,
+    response: Response,
+    actor=Depends(current_actor),
+):
+    password_transport(request)
+    session = passwords.change_password(
+        actor,
+        p.current_password.get_secret_value(),
+        p.new_password.get_secret_value(),
+        request.client.host if request.client else "unknown",
+    )
+    session_cookie(response, request, session)
     return {"ok": True}
 
 
@@ -154,6 +216,8 @@ def me(actor=Depends(current_actor)):
     return {
         "id": actor["id"],
         "name": actor["name"],
+        "username": actor["username"],
+        "password_change_required": actor["password_change_required"],
         "csrf": actor["csrf"],
         "companies": companies,
     }

@@ -1142,3 +1142,10 @@ details > summary {
 .pdf-sheet canvas[data-ready="false"] {
   visibility: hidden;
 }
+
+.auth-form { display: grid; gap: 16px; margin-top: 24px; }
+.auth-form .v48-field { margin: 0; }
+.auth-form input { min-width: 0; width: 100%; }
+.auth-form .text-button { justify-self: start; }
+.auth-help { margin-top: 24px; }
+@media (max-width: 600px) { .auth-form input { font-size: 16px; } .session-info { flex-wrap: wrap; } }

@@ -4655,5 +4655,119 @@
         "where": "(state = 'closed'::text)"
       }
     ]
+  },
+  {
+    "name": "v48_password_credentials",
+    "columns": [
+      {
+        "name": "user_id",
+        "type": "UUID",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "password_hash",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "reset_required",
+        "type": "BOOLEAN",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "false"
+      },
+      {
+        "name": "changed_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "user_id"
+      ],
+      "name": "v48_password_credentials_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [
+      {
+        "name": "v48_password_credentials_user_id_fkey",
+        "constrained_columns": [
+          "user_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "v48_users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {},
+        "comment": null
+      }
+    ],
+    "checks": [],
+    "indexes": []
+  },
+  {
+    "name": "v48_auth_attempts",
+    "columns": [
+      {
+        "name": "bucket",
+        "type": "TEXT",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "window_started_at",
+        "type": "TIMESTAMP",
+        "length": null,
+        "timezone": true,
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "attempts",
+        "type": "INTEGER",
+        "length": null,
+        "timezone": null,
+        "nullable": false,
+        "default": "0"
+      }
+    ],
+    "pk": {
+      "constrained_columns": [
+        "bucket"
+      ],
+      "name": "v48_auth_attempts_pkey",
+      "comment": null,
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    "unique": [],
+    "foreign": [],
+    "checks": [
+      {
+        "name": "v48_auth_attempts_attempts_check",
+        "sqltext": "attempts >= 0",
+        "comment": null
+      }
+    ],
+    "indexes": []
   }
 ]

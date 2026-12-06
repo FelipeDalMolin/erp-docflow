@@ -2,6 +2,8 @@ export type Row = Record<string, any>;
 export type Session = {
   id: string;
   name: string;
+  username: string;
+  password_change_required: boolean;
   csrf: string;
   companies: Row[];
 };
@@ -38,6 +40,8 @@ export async function api(path: string, options: RequestInit = {}) {
               .map((x: Row) => `${(x.loc || []).join(" · ")}: ${x.msg}`)
               .join("; ")
           : "Não foi possível concluir a operação.";
+    if (response.status === 401 && !path.startsWith("/auth/") && path !== "/me")
+      window.dispatchEvent(new Event("v48:session-expired"));
     throw new Error(detail);
   }
   return data;
