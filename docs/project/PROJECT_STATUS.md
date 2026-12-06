@@ -48,6 +48,8 @@ Home, calendário, gráfico, quatro visões do fluxo e composição persistente
 são cobertos pela [matriz de recuperação](../implementation/v48-workspace-recovery.md).
 O aceite integral permanece pendente; PR #132 continua candidata, sem merge.
 
+Revisão documental de 06/12/2026, solicitada pelo usuário: [planejamento v48](../planning/v48/README.md) agora coloca operação econômica, obrigações, trabalho diário e integração bancária no centro. Detalha reconhecimento, patrimônio, continuidade v47, assistência contextual e consultas IA/RAG/BI. **Esses contratos novos estão propostos, não implementados por esta revisão.** O baseline inspecionado continua `019d4069d47156df68debc2f6c6b0179fe05b975`; não há alteração de runtime, dados, v47 ou shared-dev. Próximo trabalho: fatias R0–R3 para continuidade, estrutura, extrato confiável e proposta assistida, antes de apresentar relatórios patrimoniais como completos.
+
 O resumo a seguir conserva o estado da **main**, não descreve o runtime candidato.
 
 ## Resumo executivo da main

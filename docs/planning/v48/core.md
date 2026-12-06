@@ -1,9 +1,11 @@
-# Núcleo da v48
+# Fundação técnica C0 da v48
 
-**Proposta v48 · #122 / envelope #121 · não implementada.**
+> **Proposta revista em 06/12/2026 sob a #131.** Evolui o desenho #122/#121; não aplica migrations nem atesta cobertura integral na candidata.
 
 
-O núcleo reúne mecanismos que todos os módulos precisam respeitar. Ele não concentra os cadastros nem os cálculos particulares. Valores, permissões, versões, decisões e evidências mantêm o mesmo significado em todas as jornadas.
+O centro funcional do produto é o [núcleo econômico e gerencial](economic-core.md): ajudar a cumprir obrigações e tarefas, entender operações, controlar caixa, resultado e patrimônio e recuperar suas fontes. **C0 é a fundação técnica que sustenta esse núcleo**, não a sua definição de negócio.
+
+C0 reúne mecanismos que todos os módulos respeitam. Ele não concentra cadastros nem cálculos particulares. Valores, permissões, versões, decisões e evidências mantêm o mesmo significado nas jornadas. A operação pode coordenar vários módulos em uma ação compreensível ao operador, sem transformar essas fronteiras internas em etapas obrigatórias de interface.
 
 | Serviço transversal | Contrato e entidades de apoio | Invariante e aplicação |
 |---|---|---|
@@ -20,8 +22,8 @@ Nomes novos são lógicos e propostos. Antes da migration, reconciliar com o bas
 ```mermaid
 flowchart TB
   UI["Telas por tarefa e empresa"] --> API["Comandos e consultas da API"]
-  API --> CORE["Nucleo: escopo, tipos, versao e idempotencia"]
-  CORE --> BIZ["Modulos de negocio com donos definidos"]
+  API --> CORE["C0: escopo, tipos, versao e idempotencia"]
+  CORE --> BIZ["Operacoes e efeitos economicos nos modulos de negocio"]
   BIZ --> TX["PostgreSQL e outbox transacional"]
   BIZ --> FILE["Porta de originais e derivados"]
   TX --> WORK["Worker com lease e orcamento"]
@@ -37,7 +39,9 @@ flowchart TB
 
 O dono do agregado valida e grava seu estado. Outro módulo usa um caso de uso/comando ou consulta tipada; não altera a tabela alheia. No monólito, uma operação que precisa ser atômica pode coordenar comandos dos donos na mesma transação PostgreSQL. Efeitos externos são confirmados por etapas e reconciliados, nunca presumidos atômicos com o banco. Eventos alimentam fila e projeções; não transportam autoridade de acesso.
 
-Confirmar alocações exige ler/atualizar versões de settlement e parcelas, impedir excesso agregado em concorrência e gravar efeitos/causas juntos. Um envelope genérico de comando não elimina validações de domínio. `EntityLink` serve ao vínculo documental; obrigação-parcela, liquidação-alocação e transferência usam relações próprias.
+Confirmar alocações exige ler/atualizar versões de settlement e parcelas, impedir excesso agregado em concorrência e gravar efeitos/causas juntos. Limites comparam a mesma base: caixa aplicado contra disponibilidade monetária, principal extinto contra principal da parcela, ajustes e retenções em componentes próprios; principal bruto não é comparado indiscriminadamente com caixa líquido. Um envelope genérico de comando não elimina validações de domínio. `EntityLink` serve ao vínculo documental; operação-item-fato, obrigação-parcela, liquidação-alocação, evento patrimonial e transferência usam relações próprias. EconomicOperation/EconomicItem organizam contexto; ManagerialFact permanece canônico para os efeitos confirmados. Projeções de caixa, resultado e patrimônio não podem produzir cópias desses efeitos.
+
+O contrato de confirmação explicita quais efeitos serão produzidos e quais continuarão pendentes. A transação preserva a decisão e seus efeitos internos; chamada a banco, envio à contabilidade ou inferência externa não é tratada como efeito já concluído. O processamento técnico pode terminar sem proposta de negócio elegível e deve expor o motivo, não uma falsa confirmação.
 
 ### Escopo proposto para empresa e workspace
 

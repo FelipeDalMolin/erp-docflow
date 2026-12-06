@@ -1,6 +1,41 @@
 # Arquitetura, adaptação por negócio e IA documental
 
-**Proposta v48 · #122 / envelope #121 · não implementada.**
+**Desenho revisto em 06/12/2026 · #131 / PR #132. Implementação parcial na candidata; os contratos novos permanecem propostos.**
+
+
+## Centro do desenho: negócio, trabalho e evidências
+
+A operação econômica e seus itens ligam as intenções do negócio aos efeitos reconhecidos. [O núcleo econômico](economic-core.md) é a referência para significado, datas e relações; C0 é a base transversal que o mantém consistente. IA, documentação e bancos são capacidades integradas. A experiência é organizada por próximas ações, preservando as rotinas da v47.
+
+```mermaid
+flowchart TB
+  USER["Operador: agenda, caixa e pendencias"] --> WORK["Ficha de trabalho e confirmacao contextual"]
+  DOC["Documentos e IA: observacoes e evidencias"] --> WORK
+  BANK["Bancos: extratos, cobertura e movimentos"] --> WORK
+  MANUAL["Registro manual e contratos"] --> WORK
+  WORK --> CORE["Nucleo economico: operacao e itens"]
+  CORE --> REC["Reconhecimento por competencia"]
+  CORE --> OBL["Obrigacoes e parcelas"]
+  BANK --> SET["Liquidacoes e conciliacao"]
+  OBL --> SET
+  CORE --> ASSET["Ativos, direitos e financiamentos"]
+  REC --> QUERY["Consultas canonicas com cobertura"]
+  SET --> QUERY
+  ASSET --> QUERY
+  QUERY --> BI["Caixa, resultado e posicoes gerenciais"]
+  QUERY --> RAG["Assistente: resposta, fontes e limitacoes"]
+  DOC --> RAG
+  BI --> USER
+  RAG --> USER
+```
+
+A confirmação é uma ação de negócio que pode coordenar comandos de mais de um módulo. Não é permissão genérica para uma IA gravar no banco. Transação, idempotência, versão esperada e tratamento de conflito continuam explícitos. [Operação assistida](assisted-operation.md) descreve a superfície única; [integração bancária](banking-integration.md) trata o extrato como entrada independente de OCR.
+
+## Organização física e dependências
+
+O monólito mantém separadas interfaces de entrada, casos de uso, invariantes e adapters. O diretório atual `apps/api/src/erp_docflow_api/v48/` reúne a candidata; decompor responsabilidades deverá ocorrer por fatias verificadas, sem copiar novamente todo o produto. A UI atual e o legado recuperado são inventariados na matriz de continuidade. Diagramas de módulos não significam que já existam pacotes ou tabelas com esses nomes.
+
+Código versionado, releases executáveis e dados privados têm raízes distintas. A estrutura verificada está no [roteiro de execução](execution.md). Um índice de planejamento não é a aplicação, e sua publicação não altera a release do ERP.
 
 ## Núcleo sólido, adaptação delimitada
 

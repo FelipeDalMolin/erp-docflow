@@ -1,5 +1,8 @@
 # Aplicação v48 — candidato privado da #131
 
+> **Planejamento revisto em 06/12/2026:** [núcleo econômico, bancos e operação assistida](../planning/v48/README.md). Os novos contratos são direção de evolução. A existência desta documentação não amplia a cobertura implementada descrita abaixo; a candidata ainda exige recuperação funcional v47 e validação das jornadas integradas.
+
+
 Data: 2026-12-05. Execução autorizada explicitamente pelo usuário na
 [Issue #131](https://github.com/FelipeDalMolin/erp-docflow/issues/131).
 Este documento descreve o candidato executável. O desenho completo permanece

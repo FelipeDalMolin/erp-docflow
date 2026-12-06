@@ -1,35 +1,37 @@
-# v48: núcleo do ERP e IA documental
+# v48: gestão do negócio sustentada por fatos e evidências
 
-> **Aplicação candidata disponível na #131:** consulte a [cobertura implementada e seus limites](../../implementation/v48-application.md). Este documento permanece o desenho de referência; não representa aceite integral dos módulos.
+**Revisão de planejamento · 06/12/2026 · #131 / PR #132 · proposta de evolução, sem implementação nesta revisão.**
 
-> **Continuidade reaberta:** consulte a [recuperação da interface e das rotinas v47](../../implementation/v48-workspace-recovery.md). A candidata deve evoluir a experiência existente; o planejamento não autoriza reduzir suas funcionalidades.
+A aplicação deve ajudar a saber o que vence, quem precisa agir, quanto há de caixa, o que falta receber/pagar, onde os recursos foram aplicados e quais documentos sustentam cada decisão. A tela inicial organiza esse trabalho. O núcleo econômico e gerencial conserva seu significado; documentos, bancos, IA e consultas o alimentam.
 
-**Proposta revisável · 05/12/2026 · Issue #122 · envelope #121.**
+O centro do desenho é a **operação econômica com itens, reconhecimento, obrigações, liquidação e efeitos patrimoniais**, não a fila de PDFs. Entrada manual, contrato, documento e extrato convergem a esse núcleo, preservando a origem. C0 continua sendo a fundação técnica de segurança e consistência. Os módulos M1–M11 são fronteiras de um monólito modular, não onze aplicações para o operador percorrer.
 
-A v48 reorganiza o desenho do ERP: núcleo com invariantes, módulos de negócio com donos claros e IA documental integrada por contratos. Esta pasta consolida apenas o desenho saneado do dossiê privado. Não contém documentos financeiros, manifestações do acervo, credenciais ou cópia da prévia com dados.
+## Roteiro de leitura
 
-| Leitura | Conteúdo |
+| Pergunta | Documento |
 |---|---|
-| [Arquitetura e IA](architecture.md) | Limites de configuração, substituição do papel do Paperless, tecnologias e providers |
-| [Núcleo C0](core.md) | Escopo, dinheiro, concorrência, comandos, auditoria e jobs |
-| [Módulos M1–M11](modules.md) | Funcionalidades, entidades, relações, comandos, telas e aceite |
-| [Modelo lógico e E1–E6](entities.md) | Cardinalidades, campos e invariantes; decisões candidatas |
-| [Fluxos F01–F06](flows.md) | Documento, banco primeiro, recorrência, manual, parcial e correção |
-| [Sequência da IA](ai-sequence.md) | Extração, busca autorizada, contexto, revisão e comando de domínio |
-| [Funções V48-01–24](functions.md) | Matriz rastreável de funcionalidades |
-| [Execução e limites](execution.md) | Frentes, Issues, worktrees e laboratório privado |
-| [Política candidata](resource-policy-candidate.json) | Orçamento proposto; não carregado pelo produto |
+| Como o ERP representa o negócio e alimenta gestão e patrimônio? | [Núcleo econômico e gerencial](economic-core.md) |
+| O que o operador faz hoje, em que ordem e com qual ajuda? | [Operação assistida](assisted-operation.md) e [fluxos F01–F06](flows.md) |
+| Como extratos, bancos, pagamentos e saldos se integram? | [Integração bancária](banking-integration.md) |
+| O que deve ser preservado da v47? | [Continuidade funcional](v47-continuity.md) |
+| Quais objetos e relações sustentam isso? | [Modelo lógico](entities.md), [módulos](modules.md), [fundação C0](core.md) |
+| Como sair de uma leitura para uma sugestão útil? | [Sequência da IA](ai-sequence.md) e [arquitetura/providers](architecture.md) |
+| Como perguntar, analisar e acompanhar a evolução? | [IA, RAG e BI](analytics-rag.md) |
+| Quais funções e entregas serão verificadas? | [Funções](functions.md) e [execução incremental](execution.md) |
+| De onde vêm os fundamentos financeiros? | [Referências e limites de aplicação](references.md) |
 
-## Estado e autoridade
+## O que existe e o que ainda falta
 
-Base observada: `main@1739ffbc4da7f3dbf9e55b5c66eabc091a4c0fef`. A fundação relacional da #39 existe; bytes do original, upload HTTP e telas integradas continuam dependendo de #40–42 e do gate #104. Esta proposta não altera ADRs aceitos, migrations, código de produto, permissões ou o runtime shared-dev.
+A candidata privada #131 está disponível; [cobertura implementada](../../implementation/v48-application.md) e [recuperação da experiência v47](../../implementation/v48-workspace-recovery.md) registram a entrega. O baseline inspecionado desta revisão é `019d4069d47156df68debc2f6c6b0179fe05b975`. Ela contém persistência, login normal, acervo e processamento, rotinas financeiras e partes da experiência v47. **Ainda não prova paridade nem o núcleo econômico aqui especificado.**
 
-A v47 é referência de comportamento, não prova de persistência transacional multiusuário. Os módulos deste desenho são fronteiras de um monólito modular, não onze serviços. Revisão de documento não autoriza liquidação. Importação bancária/manual não precisa esperar OCR.
+As extrações atuais não constituem resolução de entidades nem uma proposta contextual completa. Categorias e plano do contador precisam ser recuperados como estruturas distintas. A importação por arquivo não comprova cobertura de saldo nem conexão bancária automática. O resultado atual por competência não é uma DRE integral. Os novos contratos, posições patrimoniais e consultas RAG/BI deste desenho continuam propostos.
 
-E1–E6 são direções propostas para revisão. O envelope autoriza consolidá-las e executar investigações independentes; não torna automaticamente aceitos os novos contratos de domínio. Cada fatia de produto deve reconciliar o contrato vigente e demonstrar seu efeito antes de implementar.
+A main canônica permanece em `1739ffbc4da7f3dbf9e55b5c66eabc091a4c0fef`; os gates históricos #104/#40–42 não se tornam aceitos pela candidata. Este desenho não altera ADRs aceitos, v47, shared-dev ou dados do negócio. Arquivos financeiros reais ficam no acervo privado e servem ao aceite operacional; não são anexados ao GitHub.
 
-## Critério da primeira jornada de produto
+## Critério de sucesso
 
-Depois de satisfeitas as dependências: usuário autorizado seleciona empresa, envia um documento elegível, recupera os mesmos bytes em outra sessão, revisa um campo com sua evidência e confirma um vínculo tipado. Reconhecer obrigação e confirmar pagamento são comandos posteriores distintos. Falha do provider deve preservar a revisão manual.
+Uma obrigação, um documento ou uma linha bancária abrem uma ficha contextual com proposta, evidência, pendências e efeitos. O usuário confirma o que compreendeu; a aplicação coordena os comandos e retoma falhas sem duplicar registros. Da mesma ficha é possível chegar à fonte e ao relatório afetado. Escolha de algoritmo, gerenciamento de fila e auditoria técnica ficam em superfícies de apoio.
 
-O desenho amplo cobre 24 funções; a primeira entrega executável seleciona um subconjunto. Um índice navegável ou benchmark local não será apresentado como essa jornada implementada.
+Aceitar uma leitura não baixa uma dívida. Concluir uma tarefa não significa pagar. Importar extrato não classifica o resultado. Essas separações são internas ao modelo e explicadas na ação; não obrigam o operador a repetir dados em várias telas.
+
+A configuração adapta aliases, categorias, contas, perfis e políticas dentro de entidades tipadas. Uma nova responsabilidade financeira exige contrato e implementação. Não haverá um editor universal de entidades e efeitos.
