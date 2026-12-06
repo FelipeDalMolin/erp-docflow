@@ -116,7 +116,7 @@ erDiagram
 | Asset → AssetIdentifier / AssetRelation / AssetStatusHistory | 1:N, tipados e com vigência. Empresa administradora não implica propriedade jurídica |
 | Asset ↔ Party por AssetRight | N:N, direito, participação e vigência com evidência. Ausência de prova permanece desconhecida |
 | Asset → AssetEvent | 1:N. Aquisição, disponibilidade para uso, melhoria, apropriação, transferência, alienação, baixa e ajuste têm condições específicas |
-| AssetEvent ↔ ManagerialFact por AssetFactLink | N:N quando a operação composta exigir, com papel/montante. Evento usa o fato canônico; não gera cópia para a ficha patrimonial |
+| AssetEvent ↔ ManagerialFact por AssetFactLink | N:N quando a operação composta exigir, com papel/montante conservado na base atribuída. Evento usa o fato canônico; não gera cópia nem multiplica seu valor por aparecer em vários vínculos |
 | Asset → AssetBookPosition | 1:N por base/corte. Projeção de posição inicial aceita e eventos; custo, ajustes, apropriações acumuladas e baixas são reconciliáveis |
 | AssetMeasurementPolicyVersion → evento/posição | Versão de base, método, vida útil/residual quando aplicáveis, vigência e aprovação. Mudança não reescreve período fechado |
 | Contract → ContractParty / ContractVersion | 1:N; papel e vigência de partes. ContractAsset liga versão e ativo com finalidade |
