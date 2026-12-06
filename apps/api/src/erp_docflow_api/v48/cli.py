@@ -111,7 +111,7 @@ def main():
         if args.temporary:
             password = secrets.token_urlsafe(24)
         else:
-            password = getpass.getpass("Nova senha (15 a 128 caracteres): ")
+            password = getpass.getpass("Nova senha (12 a 128 caracteres): ")
             if password != getpass.getpass("Confirme a senha: "):
                 raise SystemExit("As senhas não coincidem")
         set_operator_password(args.user, password, reset_required=args.temporary)

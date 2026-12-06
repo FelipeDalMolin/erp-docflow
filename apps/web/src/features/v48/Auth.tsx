@@ -78,14 +78,14 @@ export function PasswordForm({ session, onChanged }: {
         required maxLength={128} value={currentPassword}
         onChange={e => setCurrent(e.target.value)} />
     </Field>
-    <Field label="Nova senha" hint="Use de 15 a 128 caracteres. Uma frase longa é uma boa opção.">
+    <Field label="Nova senha" hint="Use de 12 a 128 caracteres. Uma frase longa é uma boa opção.">
       <input name="new-password" type="password" autoComplete="new-password"
-        required minLength={15} maxLength={128} value={newPassword}
+        required minLength={12} maxLength={128} value={newPassword}
         onChange={e => setNew(e.target.value)} />
     </Field>
     <Field label="Confirmar nova senha">
       <input name="confirm-password" type="password" autoComplete="new-password"
-        required minLength={15} maxLength={128} value={confirmation}
+        required minLength={12} maxLength={128} value={confirmation}
         onChange={e => setConfirmation(e.target.value)} />
     </Field>
     <ErrorBox error={error} />

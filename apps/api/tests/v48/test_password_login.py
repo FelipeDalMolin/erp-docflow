@@ -12,7 +12,7 @@ from erp_docflow_api.v48.security import issue_login_token
 
 pytestmark = pytest.mark.postgres
 PASSWORD = "A private test passphrase 2026!"
-CHANGED = "A different private passphrase 2026!"
+CHANGED = "Lago!2026#Az"
 
 
 @pytest.fixture
@@ -172,7 +172,7 @@ def test_change_requires_current_password_csrf_and_matching_origin(account):
                 "/api/v48/auth/password/change",
                 json={
                     **payload,
-                    "new_password": "short",
+                    "new_password": CHANGED[:-1],
                 },
             ).status_code
             == 422

@@ -15,7 +15,7 @@ de sessão. Ao expirar a sessão de 12 horas, basta entrar novamente.
 O primeiro acesso usa uma senha inicial entregue pelo operador e exige definir
 uma senha pessoal antes de consultar dados do ERP. A senha inicial não tem o
 prazo de cinco minutos dos links antigos e deixa de funcionar após a troca.
-Use de 15 a 128 caracteres; espaços e Unicode são preservados. Não há troca
+Use de 12 a 128 caracteres; espaços e Unicode são preservados. Não há troca
 periódica obrigatória. O menu **Minha senha** exige a senha atual e encerra
 as sessões anteriores nos demais dispositivos.
 

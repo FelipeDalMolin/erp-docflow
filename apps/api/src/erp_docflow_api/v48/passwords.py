@@ -79,8 +79,8 @@ def consume_attempt(username, peer):
 
 
 def validate_password(password):
-    if not 15 <= len(password) <= 128:
-        raise HTTPException(422, "Use uma senha de 15 a 128 caracteres.")
+    if not 12 <= len(password) <= 128:
+        raise HTTPException(422, "Use uma senha de 12 a 128 caracteres.")
     if password.casefold() in _COMMON or len(set(password)) == 1:
         raise HTTPException(422, "Escolha uma senha menos previsível.")
 

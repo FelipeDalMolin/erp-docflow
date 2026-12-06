@@ -38,6 +38,7 @@ substituem a verificação da versão em execução.
 Continuidade autorizada em 05/12/2026 na #131: login permanente por usuário/senha
 no endereço HTTPS privado, com troca inicial, recuperação local pelo operador,
 limites persistentes de tentativas e revogação das sessões na troca de senha.
+O mínimo foi ajustado para 12 caracteres por solicitação do usuário; máximo 128.
 Migração aditiva somente no candidato v48; autenticação corporativa e publicação
 pública continuam fora desta entrega.
 

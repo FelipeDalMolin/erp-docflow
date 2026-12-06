@@ -54,16 +54,16 @@ describe("personal password", () => {
     const user = userEvent.setup(); const changed = vi.fn();
     render(<PasswordForm session={{ ...session, password_change_required: true }} onChanged={changed} />);
     await user.type(screen.getByLabelText("Senha inicial"), "initial private credential");
-    await user.type(screen.getByLabelText(/^Nova senha/), "a new private passphrase");
+    await user.type(screen.getByLabelText(/^Nova senha/), "Lago!2026#Az");
     await user.type(screen.getByLabelText("Confirmar nova senha"), "a different passphrase");
     await user.click(screen.getByRole("button", { name: "Salvar minha senha" }));
     expect(screen.getByRole("alert")).toHaveTextContent("As senhas não coincidem");
     expect(api).not.toHaveBeenCalled();
     await user.clear(screen.getByLabelText("Confirmar nova senha"));
-    await user.type(screen.getByLabelText("Confirmar nova senha"), "a new private passphrase");
+    await user.type(screen.getByLabelText("Confirmar nova senha"), "Lago!2026#Az");
     await user.click(screen.getByRole("button", { name: "Salvar minha senha" }));
     expect(api).toHaveBeenCalledWith("/auth/password/change", expect.objectContaining({
-      body: JSON.stringify({ current_password: "initial private credential", new_password: "a new private passphrase" }),
+      body: JSON.stringify({ current_password: "initial private credential", new_password: "Lago!2026#Az" }),
     }));
     expect(changed).toHaveBeenCalledWith(session);
   });
