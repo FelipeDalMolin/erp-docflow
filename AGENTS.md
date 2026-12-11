@@ -386,7 +386,7 @@ Antes de concluir uma tarefa, o Codex deve verificar:
 - a Issue foi respeitada;
 - nao houve mudanca fora de escopo;
 - arquivos alterados fazem sentido para o slice;
-- validacoes cabiveis foram executadas ou a ausencia delas foi registrada;
+- o [registro obrigatório de execução](docs/project/MODELO_OPERACIONAL_DO_PROJETO.md#evidência-de-execução) identifica o executor efetivo, o alvo, o esperado, o observado e os limites da evidência na issue ou no PR;
 - documentacao afetada foi atualizada;
 - ADR e rastreabilidade foram considerados quando aplicavel;
 - nao foram criados secrets, deploy, automerge ou codigo de produto indevido.

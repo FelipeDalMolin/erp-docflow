@@ -41,11 +41,11 @@ Decisões relevantes:
 
 ## Validação
 
-Comandos executados:
+Preencher o [registro obrigatório de execução](../project/MODELO_OPERACIONAL_DO_PROJETO.md#evidência-de-execução) ou vincular a evidência identificada. Para verificações que compartilham o ambiente, informar uma vez data/fuso, estação de origem, host executor, shell ou runtime, diretório, fonte/revisão e alvo.
 
-```bash
-# comando
-```
+| Critério | Comando ou passos | Esperado | Observado ou bloqueio | Conclusão e pendência |
+|---|---|---|---|---|
+| <critério da issue> | <comando reproduzível> | <resultado previsto> | <saída, erro ou link> | <alcance e condição de retomada, se aplicável> |
 
 Resultado: selecionar exatamente uma:
 
@@ -63,7 +63,7 @@ Resultado: selecionar exatamente uma:
 - [ ] O PR referencia a Issue correta.
 - [ ] O escopo da Issue foi respeitado.
 - [ ] O fora de escopo foi mantido.
-- [ ] Os comandos, fixtures e targets definidos na Issue foram executados ou o bloqueio foi registrado.
+- [ ] O registro permite reproduzir as verificações da issue, localizar o executor e distinguir o resultado observado das etapas pendentes.
 - [ ] A documentação afetada foi atualizada ou avaliada.
 - [ ] ADRs e rastreabilidade foram considerados quando aplicável.
 - [ ] Nenhum secret, deploy, automerge ou merge automático foi criado.

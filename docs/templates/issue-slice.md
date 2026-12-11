@@ -25,7 +25,7 @@ Explicar o contexto necessário para executar a Issue sem depender de decisões 
 
 ## Validação esperada
 
-Comandos, revisão manual ou evidências esperadas:
+Para o [registro obrigatório de execução](../project/MODELO_OPERACIONAL_DO_PROJETO.md#evidência-de-execução), indicar a pergunta, o ambiente de execução pretendido, a origem da entrada, o alvo e o retorno que comprovará cada critério. Incluir o comando ou os passos manuais previstos.
 
 ```bash
 # exemplo
