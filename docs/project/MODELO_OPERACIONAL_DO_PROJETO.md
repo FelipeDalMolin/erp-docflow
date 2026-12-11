@@ -120,6 +120,22 @@ squash merge
 
 Isso permite que a branch possua vários commits durante o trabalho, mas que a `main` receba apenas um commit consolidado por slice.
 
+### Evidência de execução
+
+Toda entrega de desenvolvimento ou diagnóstico deve deixar um registro reproduzível das verificações que sustentam seu aceite. A issue antecipa a pergunta, o ambiente pretendido e o resultado esperado. O PR registra o que ocorreu. Quando o trabalho termina sem PR, a evidência fica na issue. Um link para um relatório, manifesto de experimento ou execução de CI identificada pode preencher esses campos.
+
+- **Contexto.** Identifique a data e o fuso, o objetivo ou hipótese verificável e a revisão do código, versão da ferramenta ou identificador da entrada relevante. Para contagens e métricas, explicite o conjunto avaliado, a unidade e as exclusões.
+- **Ambiente.** Identifique de onde a operação foi iniciada, em qual host e camada o processo executou (Windows, WSL, contêiner ou runner), qual shell ou ferramenta foi usada, onde estavam os dados e qual serviço ou host era o alvo. Indique o meio de acesso quando houver salto remoto. Agrupe verificações que compartilhem o mesmo ambiente. Se o runtime fizer parte do aceite, registre a versão efetivamente observada nele ou marque-a como pendente.
+- **Procedimento e evidência.** Registre o diretório de trabalho ou base relativa, o comando com seus parâmetros relevantes ou os passos manuais reproduzíveis, o retorno esperado e o observado. Uma linha de saída, valor, contagem, código de saída, erro ou link para um job específico pode ser suficiente. Use referências que o revisor possa consultar e substitua dados privados e credenciais por exemplos ou identificadores apropriados.
+- **Conclusão.** Indique o critério atendido, a divergência ou o limite demonstrado. Para tentativa bloqueada, identifique a etapa alcançada e o alvo que ficou sem verificação. Para etapa não executada, registre o motivo. Em ambos os casos, indique a evidência necessária para retomar. Apresente hipóteses e próximos testes como tais.
+
+Exemplo fictício de um mesmo diagnóstico iniciado na estação de trabalho:
+
+| Executor, fontes e alvo | Verificação | Esperado | Observado | Conclusão |
+|---|---|---|---|---|
+| Estação Windows, PowerShell, pasta local de amostras | `(Get-Item -LiteralPath .\amostra.pdf).Length` | Tamanho maior que zero | `0` bytes | A cópia local está vazia. Recuperar uma cópia íntegra para testar a leitura. |
+| Cliente SSH na mesma estação, alvo `servidor-teste` | `ssh -o BatchMode=yes servidor-teste hostname` | Nome do host remoto | Autenticação recusada antes do comando | A estação alcançou a autenticação. A execução no servidor ficou pendente de uma sessão autorizada. |
+
 ## 6. Papel dos ADRs
 
 ADRs são Architecture Decision Records.

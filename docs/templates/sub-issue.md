@@ -25,7 +25,7 @@ Descrever o objetivo específico desta sub-issue.
 
 ## Validação esperada
 
-Comandos, revisão manual ou evidências esperadas:
+Indicar ambiente, procedimento e retorno esperado conforme o [registro obrigatório de execução](../project/MODELO_OPERACIONAL_DO_PROJETO.md#evidência-de-execução). Se esses dados já constarem da issue pai, referenciar o critério aplicável e registrar as particularidades desta sub-issue.
 
 ```bash
 # exemplo
